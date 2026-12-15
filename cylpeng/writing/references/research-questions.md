@@ -17,6 +17,10 @@ Do not lock an entire study into a single stage. Even within the same paper, one
 - Distinguish the lower bound imposed during selection, the value each candidate actually achieved, and any threshold added afterward for comparison. If only a common lower bound is met, write "both met the lower bound." Write "without degrading" only when you have verified under the same evaluation condition that the modified candidate's achieved value is no lower than the control's.
 - Cross-check the stopping criteria, iteration caps, and selection rules for reported values across all groups. If they are shared, state them once in Methods; if any subset differs, record which cases changed and which rules applied. Do not call a feasible point reached when a search hit its iteration cap a converged value, and do not let normally terminated runs represent all conditions.
 
+## Publication prospects
+
+Answer only the judgments requested. An unexpected observation can motivate a paper without establishing the mechanism or priority. Assess novelty against the closest prior work, readiness against the evidence for the central claim, and venue fit against the journal’s scope, article type and comparable papers. Keep a supported scope match even when novelty is unknown. Do not infer acceptance odds or recommend a specific journal from enthusiasm alone.
+
 ## Reconciling Mock Reviews by Target Journal
 
 1. **Fix the target.** When asked whether prior advice exists, check the received record's target version, figures, comparison conditions, and questions against the current version. Do not count strategy advice on an older draft as a journal-specific review of the current version. If only a history check was requested, do not re-submit a review request.

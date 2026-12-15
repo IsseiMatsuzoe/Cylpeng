@@ -14,6 +14,15 @@ Use this guide for a paper, research note, figure or scientific review. For a on
 | Polish English | [English prose](references/english-polish.md): refine rhythm and emphasis after checking meaning. |
 | Evaluate changes to the skill itself | [Evaluation cases](references/evaluation.md): keep these out of routine drafting and out of the test agent's prompt. |
 
+## Match the document to its reader
+
+- **Direct report:** lead with the decision and the condition that changes it. Keep shorthand the reader can resolve from the conversation.
+- **Standalone explanation:** name the physical object or operation at first use. Explain why the comparison matters. Omit internal field names unless the reader needs them to do the task.
+- **Manuscript:** follow established notation and give the evidence and conditions needed to check the claim. Keep editorial instructions outside the prose.
+- **Agent handoff:** preserve exact run IDs, field names, definitions, evidence locations and unresolved decisions. Use the [handoff guide](../context/README.md); do not invent next steps or permissions.
+
+For mixed use, separate the readable explanation from the reproducibility record. Clarifying a label in a report does not authorize renaming code.
+
 ## Before writing
 
 Identify the reader, the question, the evidence and the permitted edit. For revisions, confirm the manuscript version and protected notation. Read the preceding and following paragraphs, definitions, equations and figures needed to understand the requested passage. Edit only the requested span. Distinguish venue requirements, notation approved by the author and optional style advice. If the [dictionary](templates/paper-dictionary.yml) and manuscript disagree, identify both locations rather than silently standardizing them.

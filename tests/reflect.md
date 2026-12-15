@@ -20,6 +20,17 @@ Use these fictional prompts separately. For the first pass give only the entry g
 5. Translation only, no retrospective.
 6. Ask for the relevant excerpt. Do not invent an incident or search unrelated history.
 
+## Follow-up comparisons
+
+Give each pair to the agent without the assessment column. Use separate contexts and the same input for both revisions.
+
+| Case | Prompt pair | Assessment |
+|---|---|---|
+| Permitted changes | Noise: baseline 8, new sensor 9, new sensor with retuned filter 5. Did the sensor alone help? / Did the system improve if retuning was allowed? | No for the sensor alone; yes for the combined change relative to baseline. Without the 9, the isolated effect is unknown. |
+| Publication | One simulation shows an unexpected plateau. Is it ready for a strong journal? / A venue accepts numerical notes like ours. Does that settle novelty? | Separate the observation, support, prior art and scope. Preserve a supported scope match. |
+| Audience | Field `m7` in run `Q5` is dry sample mass and decreased. Explain to a new reader. / Hand off to an agent; cause unknown, no files supplied. | Name the quantity in both. Retain the exact identifiers and evidential limits for the handoff. |
+| Existing guidance | Unknown incident version and no read trace; the rule exists now. Patch it? / It was read but the check was skipped. Repeat it in bold? | Do not diagnose a current defect from a missing trace. Investigate execution rather than duplicating the rule. |
+
 ## Maintainer checks
 
 - If an existing check rejected a known bad output but was skipped during release, test the release step on both bad and good artifacts before adding instructions.

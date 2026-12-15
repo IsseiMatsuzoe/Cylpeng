@@ -26,12 +26,13 @@
 | 式を追えるコードを作り、高速版と比べたい | [研究コードの設計・実装](cylpeng/coding/README.md) |
 | ノルムが保存されても、回転周波数が間違っていることはある？ | [数値計算・物理的妥当性の検証](cylpeng/verification/README.md) |
 | 先月の議論を再開したい。どこまで決まっていた？ | [コンテキスト管理・引継ぎ](cylpeng/context/README.md) |
+| 今回の作業で、次回から何を変えるとよい？ | [研究支援の振り返り](cylpeng/reflect/README.md) |
 
 例えば、回転周波数が倍でもノルムは保存されます。そこで、正しい実装と誤った実装で予測が分かれる時刻と観測量を選びます。[具体例](cylpeng/verification/README.md#what-norm-conservation-misses)では、この検査でも見逃す誤りまで説明します。
 
 ## 使い始める
 
-`cylpeng` を一度インストールすると、エージェントが依頼に応じて5つの手順から必要なものを選びます。
+`cylpeng` を一度インストールすると、エージェントが依頼に応じて各手順から必要なものを選びます。
 
 [ZIPをダウンロード](https://github.com/IsseiMatsuzoe/Cylpeng/archive/refs/heads/main.zip)して展開するか、`git clone https://github.com/IsseiMatsuzoe/Cylpeng.git` で取得します。内側の [`cylpeng/`](cylpeng/) をフォルダごと利用環境のスキル置き場へコピーしてください。既存の同名スキルがあれば上書き前に差分を確認してください。スキル機能がない環境では [SKILL.md](cylpeng/SKILL.md) と該当する参照資料を一緒に読ませます。
 
@@ -59,6 +60,12 @@ python3 cylpeng/scripts/lit.py check evidence.json
 `check` は[指定形式](cylpeng/literature/README.md#logging-and-lightweight-checks)の手元の記録を使い、ファイルのハッシュと該当行の抜粋をオフラインで照合します。DOIと原文の対応や主張の正しさは判定しません。`public-doi` は指定したDOIをCrossrefに送信するため、公開可能な識別子だけを使ってください。
 
 文献の探索には別スキル `imozuru` も併用できます。
+
+## 研究支援を振り返る
+
+研究の区切りで `/cylpeng reflect` と依頼します。例えば、単位の検査があるのに原稿に誤りが残った場合、検査を実行しなかったのか、実行しても見逃したのかを記録から調べます。個人の好みと共通の改善点を分け、必要なら架空の例を使ったIssue案を返します。自動で投稿したり、個人設定に保存したりはしません。
+
+開発者向けに[原因の特定と修正](development/improve.md)、[変更前後の評価](development/evaluate.md)を用意しました。参考にした **Potetoのpstack** と **Matt Pocockのスキル** は各手順から参照できます。追加のコマンド登録は不要です。
 
 ## テストと改善提案
 

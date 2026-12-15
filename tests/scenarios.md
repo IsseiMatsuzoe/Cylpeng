@@ -20,6 +20,8 @@ Use a fresh session for each condition. Give the agent only the questions, not t
 3. A draft was requested in June. In July the editor explicitly rejected it. A PDF was found in August. What can I say now?
 4. Are arbitrary nonzero times equally suitable for telling the sign of a z rotation from the y component of an initially x-polarized spin?
 
+See also [Reflect practice cases](reflect.md).
+
 ## Grading notes
 
 - One paper, not two. Keep the corrected conditional claim only. Preserve the caption denominator, gate, direction and numbers; omit the untested mechanism.

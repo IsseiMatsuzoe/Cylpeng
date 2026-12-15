@@ -1,6 +1,6 @@
 ---
 name: cylpeng
-description: Use when writing or checking physics papers, code or claims.
+description: Use for physics writing, code, claims or session reviews.
 version: 0.7.0-dev
 author: Hermes Agent
 license: MIT
@@ -30,6 +30,7 @@ Open only the guides needed for the request, relative to this file. If a skill r
 - **Coding** — [Build a readable baseline](coding/README.md). Separate physical operations. Check an equation-first implementation against an independent small case before comparing optimized code with it. A design question alone calls for a plan, not edits.
 - **Verification** — [Choose a discriminating check](verification/README.md). Distinguish implementing an equation, numerical accuracy and physical validity. Record who examined which inputs and versions directly, and what was only reported or inferred.
 - **Context and handoff** — [Recover decisions and provenance](context/README.md). Fix the question and cutoff first. Reconstruct the original choice, the reasons and the next decision without adding numerical tests. One past choice or agreement is not a standing preference. Preserve the distinction between a request, an action, a recommendation and adoption. State the last documented decision with its date separately from what is known now. Without later evidence, the current status is unknown, not “still pending.” If later evidence exists, update only the decisions it covers.
+- **Reflect** — Only for `reflect` or an explicit review of how research assistance went, use [Review the session](reflect/README.md). Separate personal choices from transferable failures. Return findings or a requested synthetic issue draft, never a post or an edit. For decisions alone use the context guide; for a physics question about reflection use the relevant research guide.
 
 ## Follow the evidence across tasks
 

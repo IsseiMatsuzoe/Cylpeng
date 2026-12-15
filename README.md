@@ -26,6 +26,7 @@ Give the agent the table and the threshold. Ask which part of the sentence the n
 | Can we speed up this calculation? | [Coding](cylpeng/coding/README.md): a readable baseline and a comparison on identical inputs. |
 | Would the test catch a wrong sign? | [Verification](cylpeng/verification/README.md): an input and observable with contrasting predictions. |
 | Where did we leave off last month? | [Context](cylpeng/context/README.md): decisions, proposals and which results still apply. |
+| What should we change after this session? | [Reflect](cylpeng/reflect/README.md): distinguish a one-off preference from a repeatable error. |
 
 ## Install and use
 
@@ -51,6 +52,12 @@ python3 cylpeng/scripts/lit.py check evidence.json
 ```
 
 Supply your own [evidence record](cylpeng/literature/README.md#logging-and-lightweight-checks). The offline check compares hashes and excerpts, not DOI identity or scientific support. The separate `public-doi` command sends a DOI to Crossref; use only identifiers cleared for public lookup.
+
+## Review a session
+
+Try `/cylpeng reflect` after a research task. For example, ask why a unit error reached the draft when the project already had a unit check. The review distinguishes a check that never ran from one that ran and missed the error. Ask for a fictional issue draft if needed. Nothing is posted or saved by Reflect.
+
+For maintainers: [diagnose and repair](development/improve.md), then [compare the change](development/evaluate.md). These guides credit **Poteto’s pstack** and **Matt Pocock’s skills** at the steps they informed. They are not additional commands.
 
 ## Tests
 

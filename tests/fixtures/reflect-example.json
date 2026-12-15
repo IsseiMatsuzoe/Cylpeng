@@ -1,0 +1,30 @@
+[
+  {
+    "id": "versions",
+    "role": "target",
+    "before": "fail",
+    "after": "pass",
+    "evidence": "Synthetic: corrected paper and original now counted once."
+  },
+  {
+    "id": "replication",
+    "role": "countercase",
+    "before": "pass",
+    "after": "pass",
+    "evidence": "Synthetic: two independent experiments remain distinct."
+  },
+  {
+    "id": "datasets",
+    "role": "transfer",
+    "before": "pass",
+    "after": "pass",
+    "evidence": "Synthetic: two mirrors of one data set count once."
+  },
+  {
+    "id": "translation",
+    "role": "neighbor",
+    "before": "pass",
+    "after": "pass",
+    "evidence": "Synthetic: translated only the requested sentence."
+  }
+]

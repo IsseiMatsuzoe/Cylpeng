@@ -20,20 +20,21 @@ def text(path):
 
 class Distribution(unittest.TestCase):
     def test_routes(self):
-        for module in ('literature', 'writing', 'coding', 'verification', 'context'):
+        for module in ('literature', 'writing', 'coding', 'verification', 'context', 'reflect'):
             rel = module + '/README.md'
             self.assertIn('](' + rel, text(SKILL / 'SKILL.md'))
             self.assertIn('](cylpeng/' + rel, text(ROOT / 'README.md'))
             self.assertTrue(text(SKILL / rel).startswith('# '))
 
     def test_links_and_headings(self):
-        for doc in [ROOT / 'README.md', ROOT / 'README.ja.md', *SKILL.rglob('*.md')]:
+        for doc in [ROOT / 'README.md', ROOT / 'README.ja.md', *SKILL.rglob('*.md'),
+                    *(ROOT / 'development').glob('*.md'), ROOT / 'tests/reflect.md']:
             for url in re.findall(r'\]\(([^)]+)\)', text(doc)):
                 if url.startswith(('http://', 'https://')):
                     continue
                 name, _, anchor = url.partition('#')
                 target = (doc.parent / name).resolve() if name else doc
-                self.assertTrue(target.is_relative_to(ROOT if doc.parent == ROOT else SKILL))
+                self.assertTrue(target.is_relative_to(SKILL if doc.is_relative_to(SKILL) else ROOT))
                 self.assertTrue(target.is_dir() if name.endswith("/") else target.is_file(), (doc, url))
                 if anchor:
                     headings = re.findall(r'^#+ (.+)$', text(target), re.M)

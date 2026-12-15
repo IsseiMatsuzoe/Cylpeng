@@ -4,6 +4,19 @@
 
 理論物理の研究を補助するエージェント用スキルです。文献調査、研究コードの実装、数値検証、執筆、引継ぎで、**何を根拠に、どの条件で、どこまで言えるか**を追います。
 
+## 例えば、表からどこまで言えるか
+
+スループットの下限を0.60とします。「Bはスループットを維持したまま誤り率を下げた」と書けるでしょうか。
+
+| 方式 | スループット | 誤り率 |
+|---|---:|---:|
+| A | 0.74 | 5% |
+| B | 0.61 | 2% |
+
+両方式とも下限を満たしますが、BのスループットはAより低くなっています。例えば次のように書けば、何が改善し、何が下がったかが伝わります。
+
+> 両方式ともスループットの下限0.60を満たした。BはAより誤り率が低く（2%と5%）、スループットも低かった（0.61と0.74）。
+
 ## 何を相談したいですか？
 
 | 相談例 | 使う手順 |
@@ -18,17 +31,23 @@
 
 ## 使い始める
 
-入口は一つの [SKILL.md](cylpeng/SKILL.md) です。5つの手順を個別にインストールする必要はありません。
+`cylpeng` を一度インストールすると、エージェントが依頼に応じて5つの手順から必要なものを選びます。
 
 [ZIPをダウンロード](https://github.com/IsseiMatsuzoe/Cylpeng/archive/refs/heads/main.zip)して展開するか、`git clone https://github.com/IsseiMatsuzoe/Cylpeng.git` で取得します。内側の [`cylpeng/`](cylpeng/) をフォルダごと利用環境のスキル置き場へコピーしてください。既存の同名スキルがあれば上書き前に差分を確認してください。スキル機能がない環境では [SKILL.md](cylpeng/SKILL.md) と該当する参照資料を一緒に読ませます。
 
-Hermesでは、例えば `/cylpeng この図から言える範囲で図注を書いて` と依頼します。入口は `/cylpeng` 一つで、依頼に応じて必要な手順を参照します。
+Hermesでは、例えば `/cylpeng この図から言える範囲で図注を書いて` と依頼します。
 
 記録を残すときは、[文献](cylpeng/templates/literature.md)・[検証](cylpeng/templates/verification.md)・[再開](cylpeng/templates/handoff.md)のテンプレートから必要な項目だけを使えます。
 
 手順の正本は英語ですが、日本語で依頼すれば日本語で回答します。「提案」と「実施の依頼」など、[日本語で意味が変わる表現](cylpeng/references/ja.md)は別にまとめています。
 
-## 任意の補助ツール
+## 論文の執筆と推敲
+
+[執筆ガイド](cylpeng/writing/README.md)に `scientific-writing` の手順を収録しました。「この改善」が何の改善を指すのか、導入で予告した主張を付録で示せているかなどを点検できます。[推敲例](cylpeng/writing/references/examples.md)では、重複する留保を削る場合と、削ると科学的な意味が変わる場合を比べています。
+
+[執筆用ツール4本](cylpeng/writing/README.md#local-tools)で、文中の参照先、TeXの指定文字列、論証の依存関係、用語の表記を確認できます。Python 3.10以上を使い、用語照合だけはPyYAMLも必要です。[用語辞書](cylpeng/writing/templates/paper-dictionary.md)は手作業でも使えます。
+
+## 文献記録の照合
 
 Python 3.10以上、標準ライブラリのみ。リポジトリ直下から実行します。
 
@@ -39,11 +58,13 @@ python3 cylpeng/scripts/lit.py check evidence.json
 
 `check` は[指定形式](cylpeng/literature/README.md#logging-and-lightweight-checks)の手元の記録を使い、ファイルのハッシュと該当行の抜粋をオフラインで照合します。DOIと原文の対応や主張の正しさは判定しません。`public-doi` は指定したDOIをCrossrefに送信するため、公開可能な識別子だけを使ってください。
 
-`imozuru` と `scientific-writing` は任意の別スキルで、同梱していません。外部検索や計算は利用環境の権限に従います。研究判断や形式証明を代行するものではありません。
+文献の探索には別スキル `imozuru` も併用できます。
 
-## テスト
+## テストと改善提案
 
-リポジトリ直下で `python3 -B -m unittest discover -s tests -v` を実行します。標準ライブラリのみで動き、外部通信は不要です。[対話での確認例](tests/scenarios.md)は自動テストとは別です。
+リポジトリ直下で `python3 -B -m unittest discover -s tests -v` を実行します。PyYAMLがある場合は用語照合も検査します。[対話での確認例](tests/scenarios.md)は自動テストとは別です。
+
+[不具合や機能の提案](https://github.com/IsseiMatsuzoe/Cylpeng/issues)には、使用した版・架空の再現例・期待した結果・実際の結果を書いてください。公開のIssueに未公開原稿や私的な会話は貼らないでください。
 
 ## License
 

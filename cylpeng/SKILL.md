@@ -1,6 +1,6 @@
 ---
 name: cylpeng
-description: Use when checking theory papers, code, claims or handoffs.
+description: Use when writing or checking physics papers, code or claims.
 version: 0.7.0-dev
 author: Hermes Agent
 license: MIT
@@ -15,12 +15,18 @@ Use for theoretical physics research: literature searches, citation checks, scie
 
 Reply in the user's language unless they request a different language for the answer or deliverable. For Japanese wording that affects intent, uncertainty or attribution, consult [Japanese examples](references/ja.md). These examples clarify meaning; they do not override the request.
 
+## Write for the reader
+
+Name the object and action. If “this improvement” could mean either yield or fidelity, name the quantity the source establishes. If the source does not distinguish them, ask instead of guessing. In instructions, replace “go back to the entry point” with the actual file to open and the field to edit. Keep a short reference when its meaning is already clear.
+
+Scope the claim in the sentence that makes it. Delete a closing disclaimer if removing it permits no specific misreading. Keep a reversal, a negative result or uncertainty about a cause. Do not invent a mechanism in a caption or erase an author's qualified hypothesis from a discussion. Read in order: explain why a new comparison is needed and what observation supports the conclusion. Apply these checks to research notes, reports and documentation as well as papers.
+
 ## Choose the relevant guide
 
 Open only the guides needed for the request, relative to this file. If a skill reader cannot follow a link, read the file from the installed skill directory. Do not start adjacent tasks just because a guide links to them.
 
 - **Literature and citations** — [Find and check primary sources](literature/README.md). For a specific claim start with the cited version. For a search recover the existing index, notes, queries and open questions first. Look for close precedents, contrary results, corrections and gaps. Not found is not absent. Use `imozuru` only if available and appropriate. The [local checker](scripts/lit.py) can match the same excerpt to two opposite claims; read the context before accepting either.
-- **Writing** — [Write and review](writing/README.md). Keep observed differences, denominators and selection conditions in captions. Do not add an untested mechanism even as a possibility. If interpretation is requested, separate hypotheses in the discussion. `scientific-writing` is optional.
+- **Writing** — [Write and review](writing/README.md). Keep observed differences, denominators and selection conditions in captions. Do not add an untested mechanism even as a possibility. If interpretation is requested, separate hypotheses in the discussion. For drafts and revisions, read the [first-reader checks](writing/references/llm-review.md). For research design or a reviewer objection, check [the research question and evidence](writing/references/research-questions.md). For a grammar-only request, limit edits to grammar.
 - **Coding** — [Build a readable baseline](coding/README.md). Separate physical operations. Check an equation-first implementation against an independent small case before comparing optimized code with it. A design question alone calls for a plan, not edits.
 - **Verification** — [Choose a discriminating check](verification/README.md). Distinguish implementing an equation, numerical accuracy and physical validity. Record who examined which inputs and versions directly, and what was only reported or inferred.
 - **Context and handoff** — [Recover decisions and provenance](context/README.md). Fix the question and cutoff first. Reconstruct the original choice, the reasons and the next decision without adding numerical tests. One past choice or agreement is not a standing preference. Preserve the distinction between a request, an action, a recommendation and adoption. State the last documented decision with its date separately from what is known now. Without later evidence, the current status is unknown, not “still pending.” If later evidence exists, update only the decisions it covers.

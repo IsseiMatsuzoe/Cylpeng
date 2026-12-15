@@ -1,0 +1,63 @@
+{
+  "title": "Runtime at a fixed error tolerance (synthetic example)",
+  "cards": [
+    {
+      "id": "goal",
+      "kind": "question",
+      "at": "Introduction 1",
+      "text": "Can we reduce runtime relative to A while meeting the error tolerance?"
+    },
+    {
+      "id": "plan",
+      "kind": "preview",
+      "at": "Introduction 2",
+      "text": "The results will show that B meets this requirement.",
+      "target": "answer"
+    },
+    {
+      "id": "limit",
+      "kind": "definition",
+      "at": "Methods 1",
+      "text": "The relative error must not exceed 1%."
+    },
+    {
+      "id": "setup",
+      "kind": "assumption",
+      "at": "Methods 2",
+      "text": "Compare both methods on the same input and hardware, timing the same steps."
+    },
+    {
+      "id": "error",
+      "kind": "evidence",
+      "at": "Results 1",
+      "text": "Both A and B passed the tolerance check.",
+      "source": "Table 1, pass/fail column (synthetic)",
+      "needs": [
+        "limit",
+        "setup"
+      ]
+    },
+    {
+      "id": "time",
+      "kind": "evidence",
+      "at": "Results 2",
+      "text": "A took 12 s and B took 8 s.",
+      "source": "Table 1, runtime column (synthetic)",
+      "needs": [
+        "setup"
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "claim",
+      "at": "Results 3",
+      "text": "For this input, B met the tolerance and took less time than A.",
+      "needs": [
+        "error",
+        "time"
+      ],
+      "why": "Both pass under identical conditions and 8 s is less than 12 s.",
+      "answers": "goal"
+    }
+  ]
+}

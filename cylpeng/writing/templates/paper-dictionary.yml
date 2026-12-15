@@ -1,0 +1,30 @@
+# Synthetic example. Keep your own dictionary with the paper. Single-quote TeX.
+paper: 'Spectrometer calibration (synthetic) v1'
+entries:
+  - id: linewidth
+    kind: term
+    status: approved
+    preferred: 'linewidth'
+    meaning: 'Full width at half maximum of the power spectrum, not the half width.'
+    source: 'Methods, §2'
+    scope: 'Text and captions. Preserve spelling in cited titles.'
+    allowed: ['full width at half maximum']
+    review: ['line width', 'spectral width']
+  - id: reference-frequency
+    kind: symbol
+    status: proposed
+    preferred: '\nu_{\mathrm{ref}}'
+    meaning: 'Calibration reference frequency. Check separately whether it equals the resonance frequency.'
+    source: 'Methods, Eq. (1)'
+    scope: 'Text, captions and appendix.'
+    allowed: []
+    review: ['\nu_{ref}', '\nu_{\rm ref}']
+  - id: relative-shift
+    kind: equation
+    status: approved
+    preferred: 's=\Delta\nu/\nu_{\mathrm{ref}}'
+    meaning: 'Frequency shift divided by the reference frequency. A different denominator may change the quantity.'
+    source: 'Methods, Eq. (2)'
+    scope: 'Definition of relative shift. Check the definition for any other normalization.'
+    allowed: []
+    review: ['s=\Delta\nu/\nu_0']

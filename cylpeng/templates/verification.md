@@ -1,9 +1,9 @@
-# 検証メモ
+# Verification note
 
-- 検証したい主張と適用条件：
-- 式・実装の版、入力、単位、分母、実行ID：
-- 今の検査を通り抜ける誤り：
-- 区別できる入力・観測量、期待値を独立に得た方法：
-- 判定基準と許容差の理由：
-- 実測・保存先（予測なら明記）：
-- どの主張を残せるか、まだ区別できない誤り：
+- Claim and domain of applicability:
+- Equation and implementation versions, inputs, units, denominator and run ID:
+- Error that could pass the current test:
+- Discriminating input and observable; independent source of the expected result:
+- Decision criterion and rationale for tolerance:
+- Observation and saved location (label predictions explicitly):
+- Claims that survive; errors the test still cannot distinguish:

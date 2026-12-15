@@ -1,6 +1,6 @@
 ---
 name: cylpeng
-description: Use when 理論物理の文献調査・引用確認・研究コード実装・数値検証・執筆・引継ぎ。根拠を追う。
+description: Use when checking theory papers, code, claims or handoffs.
 version: 0.7.0-dev
 author: Hermes Agent
 license: MIT
@@ -9,34 +9,36 @@ metadata:
     tags: [physics, numerics, verification]
     related_skills: []
 ---
-# Cylpeng｜理論物理の文献調査・数値検証・研究再開
+# Cylpeng
 
-## When to Use
+Use for theoretical physics research: literature searches, citation checks, scientific writing, code design and implementation, numerical verification, and resuming a project. Help the researcher decide what the evidence supports. Do not choose a research direction. A request for advice does not authorize calculations, code changes, external transmission, manuscript edits or publication. For translation or formatting alone, do only that. Experimental protocols are out of scope.
 
-「このテストで十分？」「この実装でこの物理が言える？」「前の計算結果を今回の主張に使える？」に使う。研究対話の記録・再開だけなら、[研究対話から再開する](context/README.md#研究対話から再開する)で当時の判断と次の一手を復元し、数値検査を足さない。設計中は検証案、実装中は誤りの切り分け、結果の解釈では言える範囲を返す。研究コードの設計・検証では物理的な操作ごとに分け、式を直接追える基準版を独立な小例で確かめてから、必要な高速化を基準版と比較する。全行を読まなくても検証内容で判断できるよう、対象の式・入力・期待値の由来・結果を対応させる。翻訳だけ、体裁だけ、実験手順、研究テーマの採否は対象外。新規計算・コード変更・外部送信の許可にはならない。
+Reply in the user's language unless they request a different language for the answer or deliverable. For Japanese wording that affects intent, uncertainty or attribution, consult [Japanese examples](references/ja.md). These examples clarify meaning; they do not override the request.
 
-## 依頼に合う部分だけ使う
+## Choose the relevant guide
 
-該当するリンク先を開く。相対リンクを直接開けない環境では、このファイルのあるディレクトリを基準に読む。
+Open only the guides needed for the request, relative to this file. If a skill reader cannot follow a link, read the file from the installed skill directory. Do not start adjacent tasks just because a guide links to them.
 
-- **論文・研究ノート・図注**：[執筆](writing/README.md)を使う。結果図の図注では比較条件と観測を記し、図が検証していない機構は「かもしれない」でも付け足さない。解釈を求められた場合は本文案で仮説として分ける。`scientific-writing` が利用可能なら該当手順へ。翻訳や文法だけなら依頼範囲を広げない。
-- **研究コードの設計・実装・高速化**：[実装](coding/README.md)で式から基準版を作り、正解を共有しない対照を試す。設計相談ならコードを変更しない。
-- **調査・実装・執筆をまたぐとき**：[受け渡し](context/README.md#受け渡し)で主張から各根拠へ戻る。変更があった箇所だけ再点検し、未依頼の工程は始めない。
+- **Literature and citations** — [Find and check primary sources](literature/README.md). For a specific claim start with the cited version. For a search recover the existing index, notes, queries and open questions first. Look for close precedents, contrary results, corrections and gaps. Not found is not absent. Use `imozuru` only if available and appropriate. The [local checker](scripts/lit.py) can match the same excerpt to two opposite claims; read the context before accepting either.
+- **Writing** — [Write and review](writing/README.md). Keep observed differences, denominators and selection conditions in captions. Do not add an untested mechanism even as a possibility. If interpretation is requested, separate hypotheses in the discussion. `scientific-writing` is optional.
+- **Coding** — [Build a readable baseline](coding/README.md). Separate physical operations. Check an equation-first implementation against an independent small case before comparing optimized code with it. A design question alone calls for a plan, not edits.
+- **Verification** — [Choose a discriminating check](verification/README.md). Distinguish implementing an equation, numerical accuracy and physical validity. Record who examined which inputs and versions directly, and what was only reported or inferred.
+- **Context and handoff** — [Recover decisions and provenance](context/README.md). Fix the question and cutoff first. Reconstruct the original choice, the reasons and the next decision without adding numerical tests. One past choice or agreement is not a standing preference. Preserve the distinction between a request, an action, a recommendation and adoption. State the last documented decision with its date separately from what is known now. Without later evidence, the current status is unknown, not “still pending.” If later evidence exists, update only the decisions it covers.
 
-- **物理機構を探索する**：結論の裏付けを集める前に、保存結果で説明したい差や予想に反する例を一つ選ぶ。原著で測定・計算された量を手掛かりに、競合する説明で予測が分かれる観測量と、制御入力の一つの特徴だけを変える対照を組にする。光学系などの解析を全部終えてから最適化に移る必要はない。最適化で見つかった差から次に見る量を選び、その量の変化から次に動かす入力を絞る。既存理論の上界は同じ情報・操作・成功条件での比較基準に使い、機構の証拠にはしない。[指標と対照の選び方](verification/README.md#物理機構を見分ける指標と対照)を参照。調査・設計だけなら予測と未検証点を返し、計算を始めない。
-- **文脈を戻す**：再開時は今の問いと基準時点を決め、必要な資料へ戻る。参照できない箇所は[根拠が足りないとき](context/README.md#根拠が足りないとき)へ。
-- **文献調査・引用監査**：一件の確認、先行研究・反証の探索、差分更新、原稿の引用監査では[文献手順](literature/README.md)の該当部分を読む。保存原文と抜粋の反復照合には[ローカル検査](scripts/lit.py)を使える。主張を逆にしても抜粋が同じなら通るため、原典の前後から成立条件と主張の強さを別に判定し、言い過ぎなら根拠が支える表現を返す。既存の索引・研究ノート・前回の検索式と残件を先に読む。指定論文の引用確認ならその版の該当箇所から始める。先行研究を広く探すなら、利用できる場合は `imozuru` で探索・原文保存を行い、最も近い既報と反対の結果を確認する。再調査は改版・訂正・新着・検索漏れを優先し、未発見を不存在としない。
-- **調査から執筆へ根拠を渡す**：DOIの解決、書誌の一致、原文による裏付け、今回への適用を別々に確かめる。条件の違いだけを反証にせず、要旨しか読めなければ本文での裏付けは保留する。重要な主張ごとに「主張 → 引用キー・確認した版と節や式図番号 → 成立条件 → 支持する範囲と未確認点」を既存の対応表から追える形で返す。指標は対象分野で実際に使われている量を優先し、定義と用例の出典を示す。新しく定義する量は、既存量では何が区別できないか、定義・規格化・物理的意味・既存量との関係を示し、着想元の論文がその量を提案したようには書かない。論文化に向けた調査では、許可された保存先に原文と解釈を分けて残し、既存索引・主張対応表・BibTeXをつなぐ。考察後に最終文面から使用文献を拾い直し、追加分を含めて実在と書誌を原文の支持範囲とは別に再照合する。探索の引継ぎには、検索件数だけでなく実際の検索式・検索先・打ち切り理由を添える。原典を再確認できても、検索漏れの点検には探索経路が要る。
-- **検証を疑う**：主張が問われたら以下の対照を選ぶ。検証記録には、誰がどの版の何を直接調べ、何は伝聞・推測かを残す。「確認済み」だけでは別の主張に流用される。
-- **研究判断を記録する**：引継ぎには「研究対話から再開する」を使う。過去の判断はその条件での事例。一度の選択や提案への同意から本人の恒久的な好みを作らない。
+## Follow the evidence across tasks
 
-## 次の判断に必要な分だけ調べる
+For a paper, distinguish identifier resolution, matching metadata, support in the primary text and applicability here. A difference in conditions alone is not a refutation. If only the abstract is available, leave support in the full text open. Trace important claims to the citation key, version, section or equation/figure, assumptions and limits. Prefer established observables and cite their definitions and uses. For a new quantity explain the missing distinction, definition, normalization, physical meaning and relationship to known quantities. Do not credit the source of inspiration with proposing it.
 
-1. **何を言いたいか。** 「何を固定し、何を変え、何を観測すると、次の判断がどう変わるか」を一文にする。式の実装、数値精度、モデルの妥当性を区別。意図が二通りなら、結論が変わる箇所だけ分けて答える。
-2. **その検証を通る間違いは何か。** 定義→実際の呼出しと入力→保存値→主張を必要な範囲で逆引きする。検査側と本体が共有する誤りを一つ具体化する。例：正規化後だけ見れば確率の漏れが消える。資料が分散していたら、比較条件は合意したノート、値は保存出力、版と用途は実行設定、採否は本人の決定記録に戻り、実行IDや版でつなぐ。索引は道案内に限る。新しい出力が今回の条件に合うとは限らず、仮説は転記を重ねても検証済みにならない。
-3. **何なら見分けられるか。** 過去の対照は、仮定・入力・実装が今の問いにも適用できる範囲で再利用する。変更した定義に依存する判定だけを見直す。正しい場合とその誤りの場合で予測が分かれる最も軽い対照を選ぶ。[保存則・数式処理・許容差などの見落とし](verification/README.md)から該当するものだけ使う。独立な導出、既知の極限、手で追える小系、別表現などから一つ。「解析解と比べる」で終えず、誤りが見える入力・観測量と、予測がどう違うかを示す。複数の誤りを挙げたら、選んだ対照で区別できる範囲に絞る。最適化の比較では、全群に共通の選定基準と、各条件内で両者に等しく許した情報・操作・制約を分ける。軽い見込み確認では、まず保存値だけで最も強い反論を一つ試す。目的関数の違いなら、旧目的の上位から新目的に最も有利な候補を選び直しても差が残るかを調べる。モデル変更で制約を満たす入力も変わるなら、同じ入力での得点変化と候補の入れ替わりを分ける。[保存結果での切り分け](verification/README.md#保存結果で最適化の反論を調べる)を参照。
-4. **どこで止めるか。** 先に、何が出たら判断を変えるかを決める。差と数値誤差・制約までの余裕を同じ尺度で比べる。許容差は用途から決め、丸めた表示だけで境界を判定しない。既存の根拠で問いに答えられたら終了。追加が必要なら、結果次第で変わる判断と最小の一手を添える。別の研究目的のための検査は足さない。
+Keep sources separate from interpretation in authorized storage. Connect existing indexes, claim records and BibTeX. Recheck the references actually used in the final text, including late additions. Save actual queries, search venues and stopping reasons, not just counts. For work spanning several guides, trace the claim through its definition, implementation, saved output and figure. Recheck only the parts affected by a change.
 
-## 返し方
+## Decide what to check and when to stop
 
-結論を先に。根拠の位置と、必要な場合だけ「見逃す誤り → 見分ける対照 → どちらなら何を撤回するか」を短く。全項目の表は不要。実際に見た結果と予測を分ける。計算完了・目標達成・報告の正確さは別。反例と証拠不足を混ぜず、否定結果でも残る知見を返す。有限の試験を一般証明と呼ばない。研究の進路は決めず、選択を変える観測を示す。
+1. **State the decision.** What stays fixed, what changes, what is observed, and how would the answer change the next step? Separate interpretations only if they matter to that decision.
+2. **Find a plausible error that would pass.** Trace definitions to actual calls, inputs, outputs and claims. A test and implementation may share an error: normalization can hide lost probability. Use agreed notes for comparison conditions, saved outputs for values, run settings for versions and scope, and decision records for adoption. Join them by run ID or version. An index is a pointer, not evidence. Newer does not mean applicable. Repeated hypotheses are still hypotheses.
+3. **Choose the smallest check that distinguishes the alternatives.** Reuse earlier controls only where their assumptions, inputs and implementation still apply. Give an independent derivation, known limit, small case or alternative representation. Specify the input, observable and contrasting predictions, not just “compare with theory.” State which errors remain indistinguishable. For optimization, distinguish selection criteria shared across groups from information, operations and constraints matched within each condition. Try the strongest objection on saved data first: can reselecting the best candidate for the new metric among the old leaders close the gap? If feasibility changes, separate rescoring fixed inputs from changing the candidate set.
+4. **Investigate mechanisms without assuming them.** Start from a surprising difference in saved results. Pair an observable grounded in the primary literature with a change to one input feature that separates competing predictions. Let optimization suggest diagnostics and diagnostics guide the next input change. A bound under matching information, operations and success conditions is a benchmark, not evidence for a mechanism. For design alone give predictions and open questions, not new runs.
+5. **Set the stopping rule.** Say what observation would reverse the conclusion. Compare effects, numerical error and margins to constraints on the same scale. Justify tolerances by use; do not decide boundaries from rounded values. If evidence suffices, stop. Otherwise name the smallest next check and the decision it would change.
+
+## Respond
+
+Lead with the conclusion and the evidence location. When useful, give the missed error, distinguishing check and what would be withdrawn. Separate observations from predictions, missing evidence from counterexamples, and execution from goal attainment and accurate reporting. Keep what survives a negative result. Finite tests are not a general proof.

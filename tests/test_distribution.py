@@ -27,7 +27,7 @@ class Distribution(unittest.TestCase):
             self.assertTrue(text(SKILL / rel).startswith('# '))
 
     def test_links_and_headings(self):
-        for doc in [ROOT / 'README.md', *SKILL.rglob('*.md')]:
+        for doc in [ROOT / 'README.md', ROOT / 'README.ja.md', *SKILL.rglob('*.md')]:
             for url in re.findall(r'\]\(([^)]+)\)', text(doc)):
                 if url.startswith(('http://', 'https://')):
                     continue
@@ -36,7 +36,21 @@ class Distribution(unittest.TestCase):
                 self.assertTrue(target.is_relative_to(ROOT if doc.parent == ROOT else SKILL))
                 self.assertTrue(target.is_dir() if name.endswith("/") else target.is_file(), (doc, url))
                 if anchor:
-                    self.assertIn(anchor, re.findall(r'^#+ (.+)$', text(target), re.M))
+                    headings = re.findall(r'^#+ (.+)$', text(target), re.M)
+                    slugs = [re.sub(r'[^\w -]', '', title.lower()).replace(' ', '-')
+                             for title in headings]
+                    self.assertIn(anchor, slugs, (doc, url))
+
+    def test_language_boundary(self):
+        guide = text(SKILL / 'SKILL.md')
+        self.assertIn('references/ja.md', guide)
+        self.assertIn('README.ja.md', text(ROOT / 'README.md'))
+        self.assertIn('[English](README.md)', text(ROOT / 'README.ja.md'))
+        japanese = re.compile(r'[ぁ-ヿ一-鿿]')
+        self.assertRegex(text(SKILL / 'references/ja.md'), japanese)
+        for doc in SKILL.rglob('*.md'):
+            if doc != SKILL / 'references/ja.md':
+                self.assertNotRegex(text(doc), japanese, str(doc))
 
     def test_pooled_rate_in_guide(self):
         code = text(SKILL / 'coding/README.md').split('```python\n')[1].split('```')[0]

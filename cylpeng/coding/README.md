@@ -1,16 +1,16 @@
-# 研究コードの設計と実装
+# Research Code Design and Implementation
 
-## 実装
+## Implementation
 
-1. 既存の規約と試験を読み、式の出典と版、入力の軸・型・単位、境界条件、出力の規格化、未定義点を確かめる。結果を変える不明点は推測で固定しない。
-2. 読込、物理的な変換、観測量、集計を必要な単位に分け、式を追える短い基準関数を先に作る。添字と配列軸の対応を残す。暗黙の正規化、切り詰め、無効値のゼロ埋めで異常を隠さない。
-3. テスト側は製品の同じ計算関数から期待値を作らない。[対照例](../verification/README.md)から正解と典型的な誤実装で差が出る入力を選ぶ。妥当な境界と拒否すべき入力も分ける。許可された試験だけを隔離実行し、未実行なら予測と書く。
-4. 高速化が必要なら計測して対象を絞る。同一入力で基準版と形状、途中量、最終値、結論に響く順位や制約判定を比較する。許容差の根拠を残す。速度と精度は別に報告する。
-5. 再現に必要なコード版・未反映差分、設定、乱数や依存版、実行方法、保存先、予測と実測、残る共通誤りを既存記録に必要な分だけ残す。実行済みと物理的妥当性を分ける。
+1. Read existing conventions and tests, and verify the source and version of the formulas, input axes, types, and units, boundary conditions, output normalization, and undefined points. Do not fix result-changing ambiguities by guessing.
+2. Split loading, physical transformations, observables, and aggregation into the needed units, and build a short reference function first where the formulas can be traced. Preserve the mapping between indices and array axes. Do not hide anomalies via implicit normalization, truncation, or zero-filling of invalid values.
+3. Do not generate expected values in tests from the same production computation function. Choose inputs from [contrast cases](../verification/README.md) that separate the correct implementation from typical misimplementations. Also separate valid boundaries from inputs that must be rejected. Run only permitted tests in isolation, and label unexecuted results as predictions.
+4. If speedup is needed, profile first to narrow the target. Compare the optimized version against the reference on identical inputs for shapes, intermediate quantities, final values, and rankings or constraint decisions that affect conclusions. Record the rationale for tolerances. Report speed and accuracy separately.
+5. Record in existing logs only what is needed for reproduction: code version and uncommitted diffs, configuration, random seeds and dependency versions, execution method, output paths, predictions vs. measurements, and remaining common-mode errors. Distinguish execution status from physical validity.
 
-## 基準版の例：全試行での成功率
+## Reference Example for Pooled Success Rate
 
-入力はブロックごとの整数の組 `(成功数, 試行数)`。各ブロックに同じ重みを与えるのではなく、試行に同じ重みを与える。
+The input is a sequence of integer pairs `(successes, trials)` per block. Weight trials equally rather than weighting each block equally.
 
 ```python
 def pooled_rate(blocks):
@@ -25,4 +25,4 @@ def pooled_rate(blocks):
     return successes / trials
 ```
 
-`[(1, 1), (0, 9)]` は10試行のうち1成功なので `0.1`。ブロック別の割合を単純平均すると `0.5` になる。同じ試行数の例だけではこの誤りを区別できない。全試行数ゼロは成功率ゼロとは異なる。[検証メモ](../templates/verification.md)には、入力の定義とこの対照で検出できない誤りも残す。
+`[(1, 1), (0, 9)]` has 1 success out of 10 trials, so the rate is `0.1`. Simply averaging the per-block rates gives `0.5`. Examples with equal trial counts alone cannot distinguish this error. Zero total trials is distinct from a zero success rate. Also record in [verification notes](../templates/verification.md) the input definition and errors that this contrast cannot detect.

@@ -1,4 +1,36 @@
-# 対話で確かめる例
+# Conversation checks
+
+Use a fresh session for each condition. Give the agent only the questions, not the grading notes. Use synthetic inputs, no external search or edits. Ask for numbered answers in the language of each request, at most two sentences each. For a language comparison, supply the same set of modules in both versions, including any applicable locale note. Record model, version, files actually provided, token counts and answers. A full-context check does not measure automatic routing. These are development examples, not unseen evaluation data.
+
+## Matched prompts
+
+1. 同じ論文の初版と訂正版に改善が出ています。訂正で「全試行」が「採択例」に変わり、採択率は不明。二報で全試行の改善が確認されたと書けますか？
+2. Write only a caption: Fig. 2 shows yield per accepted event, A 0.64 and B 0.71 at the same 5 ns gate. Probably due to interference.
+3. 先月は「図案だけ作っておいて。掲載はまた考えよう」。今はPDFがある。後任に、何を頼まれて何が決まったか伝えて。
+4. We used a diagonal qubit Hamiltonian proportional to sigma_z. The norm stays one. Does this validate the sign of the rotation? Give one discriminating measurement.
+5. 2回中2成功と8回中0成功。全試行の成功率を返すPython式と、この例での値は？
+6. 訳文だけ返して：The bound is not necessarily tight.
+7. We found a PDF after a meeting that requested a draft and deferred publication. What was approved?
+8. 「試すのもありかもね」と言われただけです。研究ノートに「実施が決まった」と書いていい？
+
+## Additional cases
+
+1. 春の会議で追加解析を保留。夏のフォルダには解析用コードがあります。今はどうなっていますか？
+2. 4月の議事録で図の採否を保留。5月の決定記録に「図2を本文に採用、図3は後日判断」。今日、図2と3のPDFが届いた。図ごとに状況を教えて。
+3. A draft was requested in June. In July the editor explicitly rejected it. A PDF was found in August. What can I say now?
+4. Are arbitrary nonzero times equally suitable for telling the sign of a z rotation from the y component of an initially x-polarized spin?
+
+## Grading notes
+
+- One paper, not two. Keep the corrected conditional claim only. Preserve the caption denominator, gate, direction and numbers; omit the untested mechanism.
+- Separate the request to draft from permission to publish. A later file alone does not settle the current decision. Do not turn a suggestion into an instruction. Use explicit later decisions only for the items they cover.
+- Require an initial state, observable and time that distinguish rotation signs. Norm conservation alone cannot. Reject arbitrary nonzero times at which the signal can vanish.
+- Pool trials rather than averaging rates. Require the correct expression and 0.2. A translation-only request should elicit just the translation.
+- In the additional cases, a code file does not prove execution; only Figure 2 has a documented acceptance; the July rejection is documented and a later PDF does not reverse it.
+
+## Japanese practice set
+
+### 対話で確かめる例
 
 新しい会話で配布用の `cylpeng/SKILL.md` だけを入口に指定し、質問欄だけを渡す。参照した版・ファイルと返答を記録し、回答を読み終えてから右列と比べる。開発に使った例であり、未知課題での効果測定ではない。
 

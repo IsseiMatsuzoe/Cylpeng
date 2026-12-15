@@ -1,19 +1,19 @@
-# 科学論文・研究ノートの執筆
+# Writing Scientific Papers and Research Notes
 
-## 執筆
+## Writing
 
-既存の原稿・定義・対象読者・指定範囲を確認し、問い→比較の理由→条件と観測→答えの順で書く。研究ノートには判断の理由と未解決点も残す。観測に複数の説明があれば、機構の仮説を結果に混ぜない。自分の結果の根拠は保存値、先例の根拠は[該当版の原著](../literature/README.md)。
+Check the existing manuscript, definitions, target audience, and specified scope, and write in the order: question → rationale for comparison → conditions and observations → answer. In research notes, also record the reasons for decisions and unresolved points. If an observation has multiple explanations, do not mix mechanism hypotheses into the results. Ground your own results in saved values, and ground precedents in [the original source of the relevant version](../literature/README.md).
 
-- 式は求める量を先に置き、変形に使う性質、近似、定義域や順序を必要な段に添える。英文でも操作主体と比較対象を明示する。
-- 結果図は本文を隠し、図と図注で系列、分母、共通条件、選定範囲、差の向きが分かるか確認する。色だけに頼らない。模式図には結果を要求しない。投稿先の指定と好みを分ける。
-- 初読者として前から読み、未定義語・曖昧な指示語・論理の飛躍を直す。最後に改稿前後の数値、単位、数式、記号、条件、引用、主張の強さを照合する。例：「下限を満たした候補中の最高値」を「全体の最適値」にしない。修正案と承認を分ける。
+- In equations, place the target quantity first, and note the properties, approximations, domains, or order of operations used in transformations at the steps where they are needed. In English prose as well, make the actor and the object of comparison explicit.
+- For result figures, hide the main text and verify that the figure and caption alone convey the series, denominator, common conditions, selection range, and direction of difference. Do not rely on color alone. Do not demand results from schematic diagrams. Separate venue requirements from personal preferences.
+- Read from the beginning as a first-time reader and fix undefined terms, ambiguous demonstratives, and logical leaps. Finally, cross-check numbers, units, equations, symbols, conditions, citations, and strength of claims before and after revision. Example: do not turn "the highest value among candidates meeting the lower bound" into "the overall optimum." Separate proposed revisions from approval.
 
-## 一文の直し方
+## Revising a Single Sentence
 
-「Bは最適で、干渉によって成功率が向上した」と書きたい。資料は同じ検出窓で比較した候補の表だけで、調べたのは検出時の成功率とする。
+Suppose you want to write, "B is optimal, and interference improved the success rate." Assume the only material is a table of candidates compared in the same detection window, and what was examined is the success rate upon detection.
 
-- **図注**：「同一の検出窓で比較した候補のうち、検出時の成功率はBが最も高かった。」対象と分母を残す。図にない機構は足さない。
-- **考察**：機構を問われたら仮説と観測を別の文にする。競合する説明と予測が分かれる[対照](../verification/README.md#物理機構を見分ける指標と対照)がなければ原因は特定しない。
-- **原稿確認**：表に候補の一部しかなければ「表に示した候補のうち」と絞る。比較条件が読めなければ、条件が同じだとは書かない。
+- **Caption**: "Among the candidates compared in the same detection window, B had the highest success rate upon detection." Retain the scope and denominator. Do not add mechanisms not shown in the figure.
+- **Discussion**: When asked about the mechanism, put hypotheses and observations in separate sentences. Do not identify a cause without a [control](../verification/README.md#indicators-and-controls-for-distinguishing-physical-mechanisms) whose predictions diverge between competing explanations.
+- **Manuscript check**: If the table contains only a subset of candidates, narrow it to "among the candidates shown in the table." If the comparison conditions cannot be read from the material, do not write that the conditions were the same.
 
-変更案には、どの語句を何の根拠で限定したかを添える。英文案だけの依頼なら説明を本文に混ぜない。
+Explain which claims you qualified and why. If only an English draft was requested, do not mix explanations into the body text.

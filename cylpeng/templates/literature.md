@@ -1,7 +1,8 @@
-# 問いと対象範囲
-既存の表があれば追加分のみ。単発は該当行だけ。
+# Question and scope
 
-|主張|引用キー・確認版・原典URL|節・式・図・保存先:行|原文の短い抜粋|仮定・比較相手・分母|判定と理由・未確認点|
+Append only new evidence to an existing table. For a single check, keep just the relevant row.
+
+| Claim | Citation key, version checked, primary URL | Section, equation, figure, file:line | Short excerpt | Assumptions, comparator, denominator | Verdict, reasons and open points |
 |---|---|---|---|---|---|
 
-探索時：日付／検索先と実行式／起点と方向／除外理由・未読／停止理由。更新時：前回記録へのリンク／改訂点／影響する主張。書誌は別の .bib へ。個人ログと原文は配布対象外。
+Search: date, venue and exact query, seed and direction, exclusions, unread items and stopping reason. Update: link to previous record, revisions and affected claims. Keep metadata in a separate `.bib` file. Do not redistribute private logs or full source texts.

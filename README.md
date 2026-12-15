@@ -1,47 +1,43 @@
 # Cylpeng
 
-A Japanese-language agent skill for theoretical physics research. Trace claims back to papers, code and numerical evidence before writing or handing off results.
+[日本語](README.ja.md)
 
-理論物理の研究を補助するエージェント用スキルです。文献調査、研究コードの実装、数値検証、執筆、引継ぎで、**何を根拠に、どの条件で、どこまで言えるか**を追います。
+Your simulation conserves the norm. Would it still pass if the rotation frequency were off by a factor of two?
 
-## 何を相談したいですか？
+Cylpeng is an agent skill for theoretical physics research. Give it the equation, the check you ran and the claim you want to make. It helps you find a mistake that could still pass, choose a measurement that would reveal it, and explain what remains uncertain. In the [two-level example](cylpeng/verification/README.md#what-norm-conservation-misses), one observable catches the frequency error but misses a reversed rotation.
 
-| 相談例 | 使う手順 |
+## Where to start
+
+| Ask | What to look for in the answer |
 |---|---|
-| この一文を、訂正前の論文で裏付けてよい？ | [文献調査・引用検証](cylpeng/literature/README.md) |
-| 図から読み取れることだけで、図注を書きたい | [科学論文・研究ノートの執筆](cylpeng/writing/README.md) |
-| 式を追えるコードを作り、高速版と比べたい | [研究コードの設計・実装](cylpeng/coding/README.md) |
-| ノルムが保存されても、回転周波数が間違っていることはある？ | [数値計算・物理的妥当性の検証](cylpeng/verification/README.md) |
-| 先月の議論を再開したい。どこまで決まっていた？ | [コンテキスト管理・引継ぎ](cylpeng/context/README.md) |
+| Can I cite the original paper after a correction? | [Literature](cylpeng/literature/README.md): the exact version, supporting passage and conditions. |
+| Can you write a caption from this figure? | [Writing](cylpeng/writing/README.md): what was compared and observed, without an untested explanation. |
+| Can we speed up this calculation? | [Coding](cylpeng/coding/README.md): a readable baseline and a comparison on identical inputs. |
+| Would the test catch a wrong sign? | [Verification](cylpeng/verification/README.md): an input and observable with contrasting predictions. |
+| Where did we leave off last month? | [Context](cylpeng/context/README.md): decisions, proposals and which results still apply. |
 
-例えば、回転周波数が倍でもノルムは保存されます。そこで、正しい実装と誤った実装で予測が分かれる時刻と観測量を選びます。[具体例](cylpeng/verification/README.md#保存則だけでは見分けられない例)では、この検査でも見逃す誤りまで説明します。
+## Install and use
 
-## 使い始める
+[Download the ZIP](https://github.com/IsseiMatsuzoe/Cylpeng/archive/refs/heads/main.zip) or run `git clone https://github.com/IsseiMatsuzoe/Cylpeng.git`. Copy the inner [`cylpeng/`](cylpeng/) directory into your agent's skills directory. Check local changes before replacing an existing installation. The five guides share one [entry point](cylpeng/SKILL.md). Without skill support, provide that file and the relevant guide in the conversation.
 
-入口は一つの [SKILL.md](cylpeng/SKILL.md) です。5つの手順を個別にインストールする必要はありません。
+In Hermes, try `/cylpeng Draft a caption from this table. Keep the denominator explicit.` Include the table and comparison conditions. The instructions are in English; ask in your preferred language or specify the output language. [Japanese examples](cylpeng/references/ja.md) cover distinctions such as a suggestion versus an instruction.
 
-[ZIPをダウンロード](https://github.com/IsseiMatsuzoe/Cylpeng/archive/refs/heads/main.zip)して展開するか、`git clone https://github.com/IsseiMatsuzoe/Cylpeng.git` で取得します。内側の [`cylpeng/`](cylpeng/) をフォルダごと利用環境のスキル置き場へコピーしてください。既存の同名スキルがあれば上書き前に差分を確認してください。スキル機能がない環境では [SKILL.md](cylpeng/SKILL.md) と該当する参照資料を一緒に読ませます。
+For a record you can revisit, use the [literature](cylpeng/templates/literature.md), [verification](cylpeng/templates/verification.md) or [handoff](cylpeng/templates/handoff.md) template. `imozuru` and `scientific-writing` are optional, separate skills. The agent still needs permission for external searches and computations. Research decisions remain yours; finite tests are not proofs.
 
-Hermesでは、例えば `/cylpeng この図から言える範囲で図注を書いて` と依頼します。入口は `/cylpeng` 一つで、依頼に応じて必要な手順を参照します。
+## Optional evidence checker
 
-記録を残すときは、[文献](cylpeng/templates/literature.md)・[検証](cylpeng/templates/verification.md)・[再開](cylpeng/templates/handoff.md)のテンプレートから必要な項目だけを使えます。
-
-## 任意の補助ツール
-
-Python 3.10以上、標準ライブラリのみ。リポジトリ直下から実行します。
+From the repository root, with Python 3.10+ and the standard library:
 
 ```sh
 python3 cylpeng/scripts/lit.py --help
 python3 cylpeng/scripts/lit.py check evidence.json
 ```
 
-`check` は[指定形式](cylpeng/literature/README.md#記録と軽量検査)の手元の記録を使い、ファイルのハッシュと該当行の抜粋をオフラインで照合します。DOIと原文の対応や主張の正しさは判定しません。`public-doi` は指定したDOIをCrossrefに送信するため、公開可能な識別子だけを使ってください。
+Supply your own [evidence record](cylpeng/literature/README.md#logging-and-lightweight-checks). The offline check compares hashes and excerpts, not DOI identity or scientific support. The separate `public-doi` command sends a DOI to Crossref; use only identifiers cleared for public lookup.
 
-`imozuru` と `scientific-writing` は任意の別スキルで、同梱していません。外部検索や計算は利用環境の権限に従います。研究判断や形式証明を代行するものではありません。
+## Tests
 
-## テスト
-
-リポジトリ直下で `python3 -B -m unittest discover -s tests -v` を実行します。標準ライブラリのみで動き、外部通信は不要です。[対話での確認例](tests/scenarios.md)は自動テストとは別です。
+Run `python3 -B -m unittest discover -s tests -v` from the repository root. The [conversation scenarios](tests/scenarios.md) are separate from these offline checks.
 
 ## License
 

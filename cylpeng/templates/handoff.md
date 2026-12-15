@@ -1,10 +1,10 @@
-# 研究再開メモ
+# Research handoff
 
-- 基準時点と、次に答えたい問い：
-- 確認できた結論と条件 → 読み手が開ける資料・版・箇所：
-- 実際に照合した人と範囲／報告のみの箇所：
-- 決まったこと・理由／提案・保留中の事項：
-- 条件変更後も使える結果／見直す結果：
-- 次の判断を変える不足と確認先：
+- Cutoff and next question:
+- Supported conclusion and conditions → accessible source, version and location:
+- Who checked what directly? What was only reported?
+- Decisions and reasons / proposals and open issues:
+- What survives a change of conditions? What needs rechecking?
+- Missing information that could change the next decision and where to look:
 
-個人の会話や非公開の識別子を共有用の記録に貼らない。
+Keep private conversations and nonpublic identifiers out of shared notes.

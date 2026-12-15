@@ -59,7 +59,13 @@ python3 cylpeng/scripts/lit.py check evidence.json
 
 `check` は[指定形式](cylpeng/literature/README.md#logging-and-lightweight-checks)の手元の記録を使い、ファイルのハッシュと該当行の抜粋をオフラインで照合します。DOIと原文の対応や主張の正しさは判定しません。`public-doi` は指定したDOIをCrossrefに送信するため、公開可能な識別子だけを使ってください。
 
-文献の探索には別スキル `imozuru` も併用できます。
+## 文献を探して引用を確かめる
+
+「この結果を引用した論文では、同じ仮定が使われていますか？」と依頼できます。[文献調査ツール](cylpeng/literature/README.md#search-and-save-evidence)でCrossref・OpenAlex・arXiv・Semantic Scholarを検索し、引用と被引用をたどります。公開PDF・HTMLの保存、BibTeX・RISの下書き作成にも対応します。検索結果は候補です。主張の根拠は該当する版の本文で確認します。
+
+検索先に送る語句と識別子は公開可能なものに限ります。PDFのテキスト抽出には `pdftotext` または `pdfminer.six` が必要です。
+
+[MaryCacheさんのimozuru](https://github.com/MaryCache/imozuru)の一部を改変して同梱しています。別途インストールする必要はありません。Copyright (c) 2026 MaryCache · [MIT全文](cylpeng/literature/vendor/imozuru/LICENSE) · [取り込み元と変更点](cylpeng/literature/vendor/imozuru/UPSTREAM.md)
 
 ## 研究支援を振り返る
 

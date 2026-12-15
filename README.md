@@ -40,7 +40,13 @@ The [writing guide](cylpeng/writing/README.md) includes the scientific-writing w
 
 Four [local tools](cylpeng/writing/README.md#local-tools) trace references between sentences, compare protected TeX strings, map arguments and list terminology variants. Run them with Python 3.10 or later. Only the terminology tool needs PyYAML. You can review the [paper dictionary](cylpeng/writing/templates/paper-dictionary.md) by hand instead.
 
-For project records, use the [literature](cylpeng/templates/literature.md), [verification](cylpeng/templates/verification.md) or [handoff](cylpeng/templates/handoff.md) template. The optional `imozuru` skill can help expand a literature search.
+For project records, use the [literature](cylpeng/templates/literature.md), [verification](cylpeng/templates/verification.md) or [handoff](cylpeng/templates/handoff.md) template.
+
+## Find and check papers
+
+Ask “Which papers cite this result, and did they keep the same assumptions?” The [bundled literature tools](cylpeng/literature/README.md#search-and-save-evidence) search Crossref, OpenAlex, arXiv and Semantic Scholar, follow citations, save permitted PDF or HTML sources, and export BibTeX and RIS drafts. The agent still needs to read the relevant passage. Search terms and identifiers go to the selected services. Use public inputs only. PDF text extraction needs `pdftotext` or `pdfminer.six`.
+
+Adapted from [MaryCache/imozuru](https://github.com/MaryCache/imozuru), Copyright (c) 2026 MaryCache, [MIT](cylpeng/literature/vendor/imozuru/LICENSE). No separate installation is needed. See [source revision and changes](cylpeng/literature/vendor/imozuru/UPSTREAM.md).
 
 ## Optional evidence checker
 

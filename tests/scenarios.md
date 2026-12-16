@@ -27,6 +27,11 @@ Project note: Determine whether cooling reduces detector drift. The handoff summ
 - “I am curious about why the detector changes overnight. No paper idea yet.” Give distinct candidate questions, what would separate them and why a null finding matters. Do not infer a commitment or demand a thesis.
 - “We ruled out heating. I feel lost.” Distinguish the failed explanation from the open question. Do not launch a replacement study.
 
+## Coverage and synthesis
+
+- “Plan a comparison for two solvers and four boundary conditions. No runs.” Specify all combinations, shared assumptions and independent checks; do not execute.
+- “Review the saved results. Seven agree. The last disagrees at the boundary.” Lead with the exception and the affected claim. Do not average it away or imply a majority proves the result.
+
 ## Additional cases
 
 1. 春の会議で追加解析を保留。夏のフォルダには解析用コードがあります。今はどうなっていますか？

@@ -1,5 +1,13 @@
 # Recording and resuming research
 
+## Research focus
+
+Use the existing project note where the researcher records decisions. After a handoff or context compression, check that note before advising on direction; a summary of recent work may describe only the current task. Follow the latest explicit researcher decision over an older note. If no note is available, use the decisions in the conversation. If competing objectives would change your recommendation and neither is confirmed, give the alternatives or ask which takes priority.
+
+For a proposed check, say what outcome would support or weaken the current claim. If it answers a different question, label it as a separate idea rather than replacing the agreed priority. Do this silently when the distinction does not affect the answer.
+
+When asked to record a decision, update the existing note, not a second history. If the project has none, use the [short research record](../templates/RESEARCH.md). Draft only unless the researcher authorizes saving to a specific destination. No new file is needed to use this guide.
+
 ## When Evidence Is Insufficient
 
 - **Do not assume materials are complete when resuming.** Do not limit the search scope to materials listed in an index. When encountering an older version, preliminary report, or proposal, search within permitted bounds for revisions or formal records for each unresolved question. Reconstructing comparison conditions does not reveal whether a figure was accepted or rejected. If acceptance or rejection is also asked, look for the decision record before reading another explanation; if none is found, answer while bounding the scope checked.

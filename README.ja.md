@@ -25,6 +25,7 @@
 | 図から読み取れることだけで、図注を書きたい | [科学論文・研究ノートの執筆](cylpeng/writing/README.md) |
 | 式を追えるコードを作り、高速版と比べたい | [研究コードの設計・実装](cylpeng/coding/README.md) |
 | ノルムが保存されても、回転周波数が間違っていることはある？ | [数値計算・物理的妥当性の検証](cylpeng/verification/README.md) |
+| 面白い結果が出た。次に何を確かめる？ | [研究方針の確認](cylpeng/context/README.md#research-focus)：合意した問いに答える検証と、別の研究案を分けます。既存のノートがなければ[短い記録用のひな形](cylpeng/templates/RESEARCH.md)を使えます。 |
 | 先月の議論を再開したい。どこまで決まっていた？ | [コンテキスト管理・引継ぎ](cylpeng/context/README.md) |
 | 今回の作業で、次回から何を変えるとよい？ | [研究支援の振り返り](cylpeng/reflect/README.md) |
 

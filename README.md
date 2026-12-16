@@ -25,6 +25,8 @@ Give the agent the table and the threshold. Ask which part of the sentence the n
 | Can you write a caption from this figure? | [Writing](cylpeng/writing/README.md): what was compared and observed, without an untested explanation. |
 | Can we speed up this calculation? | [Coding](cylpeng/coding/README.md): a readable baseline and a comparison on identical inputs. |
 | Would the test catch a wrong sign? | [Verification](cylpeng/verification/README.md): an input and observable with contrasting predictions. |
+| We have a puzzle but no thesis yet. | [Explore possible questions](cylpeng/context/README.md#research-focus) without treating an idea as a decision. |
+| What could still be wrong if all tests passed? | [Test the checks](cylpeng/verification/README.md#test-the-checks) and [trace the assumptions](cylpeng/literature/README.md#ground-a-derivation). |
 | Which check should we run next? | [Research focus](cylpeng/context/README.md#research-focus): compare the proposal with the last agreed question. Use your existing notes or this [short record](cylpeng/templates/RESEARCH.md). |
 | Where did we leave off last month? | [Context](cylpeng/context/README.md): decisions, proposals and which results still apply. |
 | What should we change after this session? | [Reflect](cylpeng/reflect/README.md): distinguish a one-off preference from a repeatable error. |

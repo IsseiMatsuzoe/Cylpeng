@@ -1,6 +1,14 @@
 # What could pass this test by mistake?
 
-Use only the closest match. This is not a quota for extra checks.
+## Test the checks
+
+For each consequential claim, identify an error that would survive the current checks. Trace the expected value independently of the implementation, including shared constants and preprocessing. When execution is authorized, verify that a known-good case passes and that a plausible wrong implementation fails for the predicted reason. Inject faults only in isolated test copies or fixtures, never in production or saved research outputs. An unrelated crash is not detection. For a surviving fault, distinguish an equivalent change from a blind spot. If no run was authorized, describe the predicted contrast as a plan.
+
+For the researcher, summarize **claim → plausible error → decisive observation → remaining blind spot**. Point to the relevant lines when an assumption or discrepancy needs inspection. For independent review, include controls that reverse the interpretation and distinguish what the reviewer saw from what was checked later.
+
+## Examples by risk
+
+Choose checks for the relevant failure modes; several may apply.
 
 - **Conservation laws held.** A wrong Hamiltonian can still generate unitary evolution. Rather than a stationary initial state, pick an observable moved by the term under test and compare the short-time slope or known times. For open systems or conditional states, first check what ought to be conserved. In QuTiP, verify the version, solver, initial state, and effective `normalize_output` setting, and do not treat post-renormalization norm as independent evidence of integration accuracy.
 - **Symbolic manipulation matched.** Check [SymPy assumptions](https://docs.sympy.org/latest/guides/assumptions.html) against the original domain. For example, do not extend `sqrt(y**2) = y` obtained under `positive=True` to real numbers of indefinite sign. Inspect points where denominators vanish and square-root branches, and treat `None` from an assumption query as undecidable rather than false.

@@ -40,6 +40,8 @@ Compare results against the same inputs and versions before combining them. Inve
 
 ## Follow the evidence across tasks
 
+For a new or revised physical model, derivation or application of a theorem, always [check the literature](literature/README.md#ground-a-derivation). For research code, [test the checks](verification/README.md#test-the-checks) before relying on a passing suite. For independent review, include permitted evidence that could overturn your preferred reading. If it cannot be shared, limit the review claim accordingly.
+
 For a paper, distinguish identifier resolution, matching metadata, support in the primary text and applicability here. A difference in conditions alone is not a refutation. If only the abstract is available, leave support in the full text open. Trace important claims to the citation key, version, section or equation/figure, assumptions and limits. Prefer established observables and cite their definitions and uses. For a new quantity explain the missing distinction, definition, normalization, physical meaning and relationship to known quantities. Do not credit the source of inspiration with proposing it.
 
 Keep sources separate from interpretation in authorized storage. Connect existing indexes, claim records and BibTeX. Recheck the references actually used in the final text, including late additions. Save actual queries, search venues and stopping reasons, not just counts. For work spanning several guides, trace the claim through its definition, implementation, saved output and figure. Recheck only the parts affected by a change.

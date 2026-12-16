@@ -1,5 +1,9 @@
 # Finding Theoretical Physics Papers and Verifying Claims
 
+## Ground a derivation
+
+Reuse checked sources when the version, regime and assumptions still match. For each load-bearing step, trace the model or theorem to a section or equation, translate conventions and test the assumptions here. If a link is missing, search for the primary result and known exceptions within permissions. When access is restricted, identify the unchecked step and keep dependent conclusions conditional. Never invent a citation for an original step: identify where the source ends, derive the extension and test a known limit. A prose-only edit is not a new derivation.
+
 ## Scoping the Search from the Request
 
 - **Single citation**: Narrow to one target sentence and read the specified version's definitions, the assumptions immediately before the equations, and the results and figure captions. If a gap comes from a version difference, check the revision history before adding more papers.

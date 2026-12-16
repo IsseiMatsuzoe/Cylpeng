@@ -75,6 +75,21 @@ class Distribution(unittest.TestCase):
             self.assertAlmostEqual(2 * (u.conjugate() * v).imag, y)
 
 
+class CheckSensitivity(unittest.TestCase):
+    def test_rotation_faults(self):
+        # Quarter turn: oracle from geometry, candidate from state amplitudes.
+        def checks(factor):
+            u = cmath.exp(-1j * factor * math.pi / 4) / math.sqrt(2)
+            v = u.conjugate()
+            coherence = 2 * u.conjugate() * v
+            measured = (abs(u)**2 + abs(v)**2, coherence.real, coherence.imag)
+            return tuple(abs(x - y) < 1e-12 for x, y in zip(measured, (1, 0, 1)))
+
+        self.assertEqual(checks(1), (True, True, True))
+        self.assertEqual(checks(-1), (True, True, False))
+        self.assertEqual(checks(2), (True, False, False))
+
+
 class Evidence(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()

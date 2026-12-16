@@ -2,7 +2,8 @@
 
 Use only what changes a decision. Link to evidence rather than copying the lab notebook.
 
-- **Research question:** What did the project set out to establish?
+- **Direction:** What seems puzzling or worth understanding? A broad interest is enough.
+- **Questions:** What might we ask? Keep candidates separate from decisions.
 - **Current direction:** What question has the researcher confirmed now? Distinguish it from the current task. If unclear, say so.
 - **Evidence:** What is supported, under which conditions? What remains open? Link to the result or counterexample.
 - **Other findings:** Which ideas are worth revisiting but have not been adopted?

@@ -38,9 +38,9 @@ For a paper, distinguish identifier resolution, matching metadata, support in th
 
 Keep sources separate from interpretation in authorized storage. Connect existing indexes, claim records and BibTeX. Recheck the references actually used in the final text, including late additions. Save actual queries, search venues and stopping reasons, not just counts. For work spanning several guides, trace the claim through its definition, implementation, saved output and figure. Recheck only the parts affected by a change.
 
-## Decide what to check and when to stop
+## Explore and test research questions
 
-Before recommending the next investigation or a paper’s central claim, consult the project’s [research record](context/README.md#research-focus) if available and check for a later explicit decision by the researcher. Explain how the proposal would answer the current question. Interest in a side result is not a change of direction. Skip this check for routine edits.
+Before recommending the next investigation or a paper’s central claim, consult the project’s [research record](context/README.md#research-focus) if available and check for a later explicit decision by the researcher. A broad interest is enough to explore. If no question is settled, offer competing questions and what could distinguish them. If one is agreed, explain how the proposal bears on it. Interest in a side result is not a change of direction. Skip this check for routine edits.
 
 1. **State the decision.** What stays fixed, what changes, what is observed, and how would the answer change the next step? Separate interpretations only if they matter to that decision.
 2. **Find a plausible error that would pass.** Trace definitions to actual calls, inputs, outputs and claims. A test and implementation may share an error: normalization can hide lost probability. Use agreed notes for comparison conditions, saved outputs for values, run settings for versions and scope, and decision records for adoption. Join them by run ID or version. An index is a pointer, not evidence. Newer does not mean applicable. Repeated hypotheses are still hypotheses.

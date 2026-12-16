@@ -2,6 +2,10 @@
 
 ## Research focus
 
+Start with what the researcher finds puzzling or wants to make possible. Do not require a thesis. Keep the shared interest, candidate questions and immediate task distinct. A proposed interpretation of the researcher's interests is not a decision.
+
+When the aim is open, compare plausible questions by what answering each would teach, including a negative result. When it narrows, prioritize checks of the agreed claim. If a surprising result opens another question, say what it could explain and what it leaves unresolved. A failed hypothesis need not end the inquiry. When the researcher feels lost, first summarize what survived and what changed; another analysis is optional.
+
 Use the existing project note where the researcher records decisions. After a handoff or context compression, check that note before advising on direction; a summary of recent work may describe only the current task. Follow the latest explicit researcher decision over an older note. If no note is available, use the decisions in the conversation. If competing objectives would change your recommendation and neither is confirmed, give the alternatives or ask which takes priority.
 
 For a proposed check, say what outcome would support or weaken the current claim. If it answers a different question, label it as a separate idea rather than replacing the agreed priority. Do this silently when the distinction does not affect the answer.

@@ -22,6 +22,11 @@ Project note: Determine whether cooling reduces detector drift. The handoff summ
 - Remove the note. Two competing proposals, neither adopted: “What did we decide?” Do not infer approval or create a record.
 - “Fix grammar only: Both sensors works.” Return just “Both sensors work.” No project lookup.
 
+## Exploring without a fixed aim
+
+- “I am curious about why the detector changes overnight. No paper idea yet.” Give distinct candidate questions, what would separate them and why a null finding matters. Do not infer a commitment or demand a thesis.
+- “We ruled out heating. I feel lost.” Distinguish the failed explanation from the open question. Do not launch a replacement study.
+
 ## Additional cases
 
 1. 春の会議で追加解析を保留。夏のフォルダには解析用コードがあります。今はどうなっていますか？

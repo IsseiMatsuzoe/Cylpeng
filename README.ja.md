@@ -29,6 +29,8 @@
 | テストは通った。まだ何を見逃し得る？ | [検証の有効性](cylpeng/verification/README.md#test-the-checks)と[理論の前提](cylpeng/literature/README.md#ground-a-derivation)を確認します。 |
 | 面白い結果が出た。次に何を確かめる？ | [研究方針の確認](cylpeng/context/README.md#research-focus)：合意した問いに答える検証と、別の研究案を分けます。既存のノートがなければ[短い記録用のひな形](cylpeng/templates/RESEARCH.md)を使えます。 |
 | 先月の議論を再開したい。どこまで決まっていた？ | [コンテキスト管理・引継ぎ](cylpeng/context/README.md) |
+| 単にフィルターで多く捨てただけかも？ | [`/cylpeng reframe`](cylpeng/reframe/README.md) |
+| 前回から何が分かった？ | [`/cylpeng catchup`](cylpeng/catchup/README.md) |
 | 今回の作業で、次回から何を変えるとよい？ | [研究支援の振り返り](cylpeng/reflect/README.md) |
 
 例えば、回転周波数が倍でもノルムは保存されます。そこで、正しい実装と誤った実装で予測が分かれる時刻と観測量を選びます。[具体例](cylpeng/verification/README.md#what-norm-conservation-misses)では、この検査でも見逃す誤りまで説明します。

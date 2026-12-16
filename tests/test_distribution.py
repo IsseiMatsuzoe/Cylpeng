@@ -26,6 +26,15 @@ class Distribution(unittest.TestCase):
             self.assertIn('](cylpeng/' + rel, text(ROOT / 'README.md'))
             self.assertTrue(text(SKILL / rel).startswith('# '))
 
+    def test_research_conversation_routes(self):
+        for name in ('reframe', 'catchup'):
+            path = name + '/README.md'
+            self.assertIn('](' + path + ')', text(SKILL / 'SKILL.md'))
+            self.assertIn('`' + name + '`', text(SKILL / 'SKILL.md'))
+            self.assertIn('/pstack/skills/', text(SKILL / path))
+            for doc in ('README.md', 'README.ja.md'):
+                self.assertIn(f'[`/cylpeng {name}`](cylpeng/{path})', text(ROOT / doc))
+
     def test_links_and_headings(self):
         for doc in [ROOT / 'README.md', ROOT / 'README.ja.md', *SKILL.rglob('*.md'),
                     *(ROOT / 'development').glob('*.md'), ROOT / 'tests/reflect.md']:

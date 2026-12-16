@@ -29,6 +29,8 @@ Give the agent the table and the threshold. Ask which part of the sentence the n
 | What could still be wrong if all tests passed? | [Test the checks](cylpeng/verification/README.md#test-the-checks) and [trace the assumptions](cylpeng/literature/README.md#ground-a-derivation). |
 | Which check should we run next? | [Research focus](cylpeng/context/README.md#research-focus): compare the proposal with the last agreed question. Use your existing notes or this [short record](cylpeng/templates/RESEARCH.md). |
 | Where did we leave off last month? | [Context](cylpeng/context/README.md): decisions, proposals and which results still apply. |
+| Maybe the filter just rejects more events. | [`/cylpeng reframe`](cylpeng/reframe/README.md) |
+| What changed since our last discussion? | [`/cylpeng catchup`](cylpeng/catchup/README.md) |
 | What should we change after this session? | [Reflect](cylpeng/reflect/README.md): distinguish a one-off preference from a repeatable error. |
 
 ## Install and use

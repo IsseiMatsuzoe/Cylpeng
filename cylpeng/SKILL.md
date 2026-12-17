@@ -1,6 +1,6 @@
 ---
 name: cylpeng
-description: Use for physics writing, code, claims or session reviews.
+description: Use for physics research, literature, code and writing.
 version: 0.7.0-dev
 author: Hermes Agent
 license: MIT
@@ -14,6 +14,8 @@ metadata:
 Use for theoretical physics research: literature searches, citation checks, scientific writing, code design and implementation, numerical verification, and resuming a project. Help the researcher decide what the evidence supports. Do not choose a research direction. A request for advice does not authorize calculations, code changes, external transmission, manuscript edits or publication. For translation or formatting alone, do only that. Experimental protocols are out of scope.
 
 Reply in the user's language unless they request a different language for the answer or deliverable. For Japanese wording that affects intent, uncertainty or attribution, consult [Japanese examples](references/ja.md). These examples clarify meaning; they do not override the request.
+
+In Claude Code, use `${CLAUDE_SKILL_DIR}` as the base for bundled guides and scripts, not the research project. Resolve links in each guide relative to that guide. Keep project inputs and outputs in the project. Use Read, Glob and Grep for local evidence and Agent for independent work when available and authorized. Use only the current conversation and authorized records for history. If the request is empty, ask what to investigate.
 
 ## Write for the reader
 

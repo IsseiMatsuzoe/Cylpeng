@@ -41,6 +41,21 @@
 
 [ZIPをダウンロード](https://github.com/IsseiMatsuzoe/Cylpeng/archive/refs/heads/main.zip)して展開するか、`git clone https://github.com/IsseiMatsuzoe/Cylpeng.git` で取得します。内側の [`cylpeng/`](cylpeng/) をフォルダごと利用環境のスキル置き場へコピーしてください。既存の同名スキルがあれば上書き前に差分を確認してください。スキル機能がない環境では [SKILL.md](cylpeng/SKILL.md) と該当する参照資料を一緒に読ませます。
 
+### Claude Code
+
+研究プロジェクト内で `/cylpeng` を使うには、内側の `cylpeng/` を `.claude/skills/cylpeng/` にフォルダごとコピーします。全プロジェクトで使う場合は、代わりに `~/.claude/skills/cylpeng/` に置きます。`/skills` で確認し、`/cylpeng reframe 線幅が狭くなったのは観測時間のせい？` と試してください。
+
+コピーせずプラグインとして導入する場合は、このリポジトリのルートで次を実行します。
+
+```sh
+claude plugin marketplace add ./
+claude plugin install cylpeng@cylpeng-research
+```
+
+新しいセッションで `/cylpeng:cylpeng catchup 前回から解釈がどう変わった？` と呼び出せます。`reframe`、`catchup`、`reflect` は同じスキルへの引数です。導入方法はどれか一つで、Hermes は不要です。[スキルの仕様](https://code.claude.com/docs/en/skills)・[プラグインの仕様](https://code.claude.com/docs/en/plugins)
+
+### Hermes
+
 Hermesでは、例えば `/cylpeng この図から言える範囲で図注を書いて` と依頼します。
 
 記録を残すときは、[文献](cylpeng/templates/literature.md)・[検証](cylpeng/templates/verification.md)・[再開](cylpeng/templates/handoff.md)のテンプレートから必要な項目だけを使えます。

@@ -39,6 +39,19 @@ Give the agent the table and the threshold. Ask which part of the sentence the n
 
 In Hermes, paste the table above with `/cylpeng Can I say that B reduces error without sacrificing throughput? Draft a caption.` Ask in your preferred language or specify the language of the draft. [Japanese examples](cylpeng/references/ja.md) cover wording that can change the meaning of a request.
 
+### Claude Code
+
+To use `/cylpeng` in one project, copy the inner `cylpeng/` folder to `.claude/skills/cylpeng/` in that project. For all projects use `~/.claude/skills/cylpeng/` instead. Check `/skills` and try `/cylpeng reframe Could the narrower line just reflect a longer observation?`.
+
+Alternatively, install the plugin from the root of this checkout (no copy needed):
+
+```sh
+claude plugin marketplace add ./
+claude plugin install cylpeng@cylpeng-research
+```
+
+Start a new session and use `/cylpeng:cylpeng catchup What changed since our last comparison?`. `reframe`, `catchup` and `reflect` are arguments to one skill. Choose one installation method. No Hermes setup is required. [Claude Code skills](https://code.claude.com/docs/en/skills) · [Plugins](https://code.claude.com/docs/en/plugins)
+
 ## Writing a paper
 
 The [writing guide](cylpeng/writing/README.md) includes the scientific-writing workflow. Ask the agent to read a paragraph with its neighbors, identify which measurement “this improvement” refers to, or check whether the appendix proves a claim announced in the introduction. The [editing examples](cylpeng/writing/references/examples.md) show when to cut a redundant qualification and when removing one would change the result.

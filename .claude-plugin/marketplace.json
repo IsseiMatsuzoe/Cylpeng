@@ -1,0 +1,12 @@
+{
+  "name": "cylpeng-research",
+  "description": "Cylpeng skills for theoretical physics research.",
+  "owner": {"name": "IsseiMatsuzoe"},
+  "plugins": [
+    {
+      "name": "cylpeng",
+      "source": "./",
+      "description": "Theoretical physics research, verification, and writing."
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "cylpeng",
+  "description": "Explore theoretical physics questions, check sources and numerical models, and write or revisit research findings.",
+  "version": "0.7.0-dev",
+  "author": {"name": "Issei Matsuzoe and Hermes Agent"},
+  "license": "MIT",
+  "skills": ["./cylpeng/"]
+}

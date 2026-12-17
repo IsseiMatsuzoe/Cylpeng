@@ -2,6 +2,10 @@
 
 This is a maintainer workflow, not an installed command. Start with a report or a private [retrospective](../cylpeng/reflect/README.md). A finding is not permission to edit, publish or use private records. Use only the authorized repository and scope.
 
+## Before every feature
+
+Name the decision that changes and find its current owner, including related guides and local overrides. Consider merging, moving or removing existing instructions before adding another route. Keep a single authoritative procedure and short links from its callers. If no refactor helps, record why in the review rather than moving files for symmetry. Keep evaluation prompts outside the installed skill. Retest affected routes, their nearest non-trigger and distribution links after each separable change.
+
 ## Decide whether to change Cylpeng
 
 1. Identify the first divergence between the requested and actual outcome. Preserve successful controls. A valid contradiction of the researcher's prediction is not a bug. Separate an explicit instruction ignored in this task from a proposed default for everyone. Leave local preferences and project decisions out of shared rules.

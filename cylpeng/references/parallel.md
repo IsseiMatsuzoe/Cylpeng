@@ -1,0 +1,7 @@
+# Parallel exploration
+
+Within the approved scope and total budget, run independent work in parallel when available. Agree on definitions, versions and constraints first. Automate repeated comparisons; do not cap checks at what a human can read. For coverage, reconcile requested cases with results: missing is not passed. For competing explanations, share observations including contrary controls, not a preferred answer. Seek a counterexample and an independent check that does not reuse the suspect assumption. Ask for decisive evidence and gaps, not raw logs. If working alone, do not claim independent review. Separate outputs, share only permitted inputs and wait for prerequisites. Keep a common budget for compute, tokens and external calls. Parallelism does not grant permission to start new work.
+
+Compare results against the same inputs and versions before combining them. Investigate disagreements rather than voting. Keep negative and failed cases visible. Distinguish a pattern selected in a broad search from confirmation on untouched cases. Do not claim exhaustive coverage without defining and checking the full set.
+
+Design references: pstack [swarm](https://github.com/cursor/plugins/blob/ddb8f8d2a0ba1b73f23431b5f03c80a3dfc6a108/pstack/skills/swarm/SKILL.md), [arena](https://github.com/cursor/plugins/blob/ddb8f8d2a0ba1b73f23431b5f03c80a3dfc6a108/pstack/skills/arena/SKILL.md) and [testing shared premises](https://github.com/cursor/plugins/blob/ddb8f8d2a0ba1b73f23431b5f03c80a3dfc6a108/pstack/skills/principle-attack-the-premise/SKILL.md).

@@ -12,7 +12,6 @@ Use this guide for a paper, research note, figure or scientific review. For a on
 | Explain equations or prepare figures and captions | [Equations and figures](references/equations-and-figures.md) and [physics papers](references/physics-prose.md): check transformations, comparisons, panel labels and final size. |
 | Check names, symbols or definitions across a draft | [Paper dictionary](templates/paper-dictionary.md): distinguish spelling variants from different quantities. |
 | Polish English | [English prose](references/english-polish.md): refine rhythm and emphasis after checking meaning. |
-| Evaluate changes to the skill itself | [Evaluation cases](references/evaluation.md): keep these out of routine drafting and out of the test agent's prompt. |
 
 ## Match the document to its reader
 

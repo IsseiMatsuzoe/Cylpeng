@@ -1,5 +1,7 @@
 # What could pass this test by mistake?
 
+For the design of the comparison, see [comparison checks](../references/comparisons.md). For what verified results establish, use [Assess](../assess/README.md).
+
 ## Test the checks
 
 For each consequential claim, identify an error that would survive the current checks. Trace the expected value independently of the implementation, including shared constants and preprocessing. When execution is authorized, verify that a known-good case passes and that a plausible wrong implementation fails for the predicted reason. Inject faults only in isolated test copies or fixtures, never in production or saved research outputs. An unrelated crash is not detection. For a surviving fault, distinguish an equivalent change from a blind spot. If no run was authorized, describe the predicted contrast as a plan.

@@ -14,4 +14,4 @@ Run `python3 development/compare.py tests/fixtures/reflect-example.json` for a s
 
 ## Design references
 
-[Anthropic skill-creator](https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/skill-creator/SKILL.md#L169-L186) compares against a snapshot of the previous skill. [Matt Pocock's retro](https://github.com/mattpocock/skills/blob/665a2d04a818b88e57e5f535f958794134857c25/skills/engineering/retro/SKILL.md#L29-L44) separates implementation work from reviewing standards. See also Cylpeng's [writing evaluation](../cylpeng/writing/references/evaluation.md) for evidence-based grading.
+[Anthropic skill-creator](https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/skill-creator/SKILL.md#L169-L186) compares against a snapshot of the previous skill. [Matt Pocock's retro](https://github.com/mattpocock/skills/blob/665a2d04a818b88e57e5f535f958794134857c25/skills/engineering/retro/SKILL.md#L29-L44) separates implementation work from reviewing standards. See also Cylpeng's [writing evaluation](../tests/writing/evaluation.md) for evidence-based grading.

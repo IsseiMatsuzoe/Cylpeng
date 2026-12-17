@@ -1,6 +1,6 @@
 # Sol 6.2: the same research question, with and without Cylpeng
 
-These are synthetic problems, not findings from a lab. Each answer is a single sample. The checks below are editorial judgments, not model scores. The English Results example was added after seeing the caption pair. Keep both: more precise units and clearer interpretation did not always come from the same answer.
+These are synthetic problems, not findings from a lab. Each answer is a single sample. The checks below are editorial judgments, not model scores. The English Results example was added after seeing the caption pair. The baseline made the physical comparison clearer in the caption; the guided answer introduced the measured quantity more clearly in Results.
 
 [Verification](#verification) · [Assess](#assess) · [Writing — caption](#writing) · [Writing — Results](#writing-results) · [Reframe](#reframe) · [Literature](#literature) · [Coding](#coding) · [Context](#context) · [Catchup](#catchup) · [Reflect](#reflect)
 
@@ -74,7 +74,7 @@ Guide: `writing` · **Request**
 
 > At the same coincidence floor of 20%, the error per coincidence fell from 5% for A to 4% for B. The contribution to this error rate from events with at least one spontaneous decay to the initial level before the detected emission fell from 3 to 1 percentage points, whereas the contribution from events with no such decay rose from 2 to 3 percentage points.
 
-**Check:** Both keep the offsetting increase. The guided answer uses percentage points consistently. The baseline explicitly warns that the data do not give path frequencies. Neither establishes that B prevents decay.
+**Check:** Prefer the guided paragraph. It names each contribution before reporting its size in percentage points and ends on the offsetting increase. The baseline makes readers reinterpret the numbers after the semicolon. Delete the trailing warning rather than rewarding it for completeness. If readers need a distinction to interpret the values, define the quantity before giving them.
 
 ## Reframe
 

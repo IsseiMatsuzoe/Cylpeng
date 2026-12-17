@@ -8,6 +8,12 @@ Use after [diagnosis](improve.md). Decide the required outcomes before editing. 
 4. **Inspect the artifacts.** Run `python3 -B -m unittest discover -s tests -v` from a clean distribution. For manual cases use [practice prompts](../tests/reflect.md) and compare against the stated evidence. Keep held-out cases separate from published practice prompts. Recheck all affected tasks after the last edit.
 5. **Record the decision.** For each case keep ID, evidence, expected behavior, baseline and candidate outcomes, and remaining uncertainty. A new mandatory failure blocks adoption regardless of other improvements. Missing evidence means inconclusive. No observed gain means do not claim improvement. A corrected target with all required controls passing supports only the tested scope. Never publish or install automatically.
 
+## Show the difference before release
+
+For each user-facing feature, add a matched **no skill vs released candidate** example alongside the **old vs new** regression. Use the same synthetic request, model, effort, tools and fresh contexts. Record the exact guide inputs, revision, repeat count and unedited answers as in [Writing](../examples/writing.md). Check against the evidence, not fluency. Keep ties and regressions. For the caption, check both denominators, the floor and whether a guess became part of the caption. For the manuscript, check whether either answer confuses meeting the floor with preserving yield.
+
+For main, feature a short pair in both READMEs only when a reader can see a meaningful difference. Explain it in one sentence, label translations and link all trials. If none stands out, report that in the evaluation instead. Never rewrite the baseline or present a draft-to-revision example as a no-skill comparison.
+
 ## Offline decision check
 
 Run `python3 development/compare.py tests/fixtures/reflect-example.json` for a synthetic demonstration, not an actual experiment. Replace the example with independently graded outcomes. Use distinct case IDs and exactly one role per case: `target`, `countercase`, `transfer` or `neighbor`. Each row needs `before`, `after` (`pass`, `fail`, `unknown`) and an evidence note. The tool accepts multiple cases per role. Use `unknown` for unverified evidence. It checks the decision from those labels, not the labels themselves. Exit 0 means supported for this matrix, 1 means blocked, 2 means invalid input, 3 means inconclusive or no demonstrated gain.

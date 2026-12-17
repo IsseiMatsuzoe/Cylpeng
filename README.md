@@ -6,6 +6,22 @@
 
 Cylpeng is an agent skill for theoretical physicists. Bring a hunch, an equation, a table, a draft, or some code. Cylpeng helps you check claims against papers and numerical results and identify what remains untested.
 
+## Writing: same notes, two captions
+
+We asked for a figure caption for a new lab member. The notes included a guess: “Maybe we dropped the hard cases.” Here are English translations of the Japanese responses.
+
+**Without Cylpeng**
+
+> In this figure, “entry” means all trials, “pass” means trials in which the detector recorded a photon, and “miss” means a passed trial with an incorrect polarization assignment. From A to B, the pass rate fell from 90% to 72% (minimum 70%) and the miss rate from 4% to 2%, possibly because difficult trials were filtered out.
+
+**With Cylpeng**
+
+> The fraction of all trials in which the detector recorded a photon fell from 90% for A to 72% for B (minimum 70%). Among trials with a recorded photon, the fraction with an incorrect polarization assignment fell from 4% for A to 2% for B.
+
+The second caption tells readers what each percentage counts. It leaves out a possible explanation the numbers alone cannot establish.
+
+[Original prompts and outputs, including an English edit with little difference](examples/writing.md) · One run per condition with Gemini 4 Neon Medium, synthetic notes, with or without the writing guides.
+
 ## Commands
 
 Start with `/cylpeng` followed by your question. Cylpeng picks the relevant guide. If you installed the Claude Code plugin, replace `/cylpeng` with `/cylpeng:cylpeng` throughout.

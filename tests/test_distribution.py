@@ -37,7 +37,7 @@ class Distribution(unittest.TestCase):
 
     def test_links_and_headings(self):
         for doc in [ROOT / 'README.md', ROOT / 'README.ja.md', *SKILL.rglob('*.md'),
-                    *(ROOT / 'development').glob('*.md'), ROOT / 'tests/reflect.md']:
+                    *(ROOT / 'development').glob('*.md'), *(ROOT / 'tests').rglob('*.md')]:
             for url in re.findall(r'\]\(([^)]+)\)', text(doc)):
                 if url.startswith(('http://', 'https://')):
                     continue

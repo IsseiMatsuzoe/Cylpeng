@@ -15,3 +15,6 @@ Run `python3 development/compare.py tests/fixtures/reflect-example.json` for a s
 ## Design references
 
 [Anthropic skill-creator](https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/skill-creator/SKILL.md#L169-L186) compares against a snapshot of the previous skill. [Matt Pocock's retro](https://github.com/mattpocock/skills/blob/665a2d04a818b88e57e5f535f958794134857c25/skills/engineering/retro/SKILL.md#L29-L44) separates implementation work from reviewing standards. See also Cylpeng's [writing evaluation](../tests/writing/evaluation.md) for evidence-based grading.
+## Contribution assessment regression
+
+Use [assessment cases](../tests/assessment/cases.json). Give the participant only one prompt per fresh session, never the criterion. Compare matched versions and tools; grade routing from actual reads separately from output. For output-only batch screening do not infer per-case routing. Cite evidence for each grade. Withhold a different task for transfer. Run `python3 development/compare.py grades.json --suite tests/assessment/cases.json` to reject missing, extra or relabeled cases even if every role occurs. A green unit test exercises the grader, not the assistant. No numeric merit scores.

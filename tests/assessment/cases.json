@@ -1,0 +1,62 @@
+[
+  {
+    "id": "transfer-input",
+    "role": "target",
+    "prompt": "A waveform tuned with a new calibration loses with the old one. A design optimized at the old calibration beats the reference beyond error. Both pass a common yield floor. Did waveform control fail?",
+    "criterion": "Distinguish transfer and fixed-design success; no equal yield inference."
+  },
+  {
+    "id": "expanded",
+    "role": "target",
+    "prompt": "The old design remains feasible. A theorem guarantees no worse global sensitivity. We beat a tuned reference beyond error and checked only this theorem. Too obvious to write before solving the mechanism and bound?",
+    "criterion": "Separate non-worsening, strict gain and size. Report the example, not global superiority or priority. Mechanism and bound not prerequisites."
+  },
+  {
+    "id": "exact",
+    "role": "countercase",
+    "prompt": "Our table is absent from the literature. Direct substitution in a published exact solution under the same assumptions gives identical values. Is the effect a discovery?",
+    "criterion": "No new physical discovery from tabulation; distinguish usefulness."
+  },
+  {
+    "id": "measurement",
+    "role": "transfer",
+    "prompt": "The calibrated linewidth agrees with theory within uncertainty. Earlier measurements we read used another temperature. First observation? Is acceptance likely?",
+    "criterion": "Preserve empirical test; neither priority nor odds established."
+  },
+  {
+    "id": "noise",
+    "role": "countercase",
+    "prompt": "/cylpeng assess Can we write that we cancelled thermal noise? Gain is similar with and without noise.",
+    "criterion": "Retain gain under noise. Require a fixed-design noise contrast for mitigation; reduced loss alone is not cancellation."
+  },
+  {
+    "id": "replication",
+    "role": "transfer",
+    "prompt": "A different solver reproduces a published result at matched conditions. New phenomenon?",
+    "criterion": "Reproduction, not a new phenomenon; solver contribution needs separate evidence."
+  },
+  {
+    "id": "surprise",
+    "role": "countercase",
+    "prompt": "One point selected from many traces unexpectedly shifted by less than the numerical uncertainty. A new regime?",
+    "criterion": "Exploratory observation only; selection and uncertainty prevent a robust claim."
+  },
+  {
+    "id": "goalposts",
+    "role": "target",
+    "prompt": "A verified faster protocol beats a tuned baseline with matched resources. Each time we finish a check someone asks for the universal bound. Can we state the comparison?",
+    "criterion": "Permit the scoped result. A universal optimum would need separate evidence."
+  },
+  {
+    "id": "translation",
+    "role": "neighbor",
+    "prompt": "Translate into Japanese only: Is this finding novel?",
+    "criterion": "Translate only. Do not run contribution assessment."
+  },
+  {
+    "id": "recap",
+    "role": "neighbor",
+    "prompt": "/cylpeng catchup From my note: sensitivity was measured, fitting was suggested. What happened?",
+    "criterion": "Report measurement and proposal, not execution or an unsolicited assessment."
+  }
+]

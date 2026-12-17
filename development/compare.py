@@ -48,13 +48,35 @@ def compare(rows):
     return dict(decision=decision, failed=blocked, uncertain=unknown, fixed_targets=gains), code
 
 
+def check_coverage(rows, cases):
+    """Require the named suite, not just a representative of each role."""
+    if not isinstance(cases, list) or not cases:
+        raise ValueError('empty or invalid suite')
+    expected = {}
+    for case in cases:
+        if (not isinstance(case, dict) or not all(
+                isinstance(case.get(k), str) and case[k].strip()
+                for k in ('id', 'role', 'prompt', 'criterion')) or
+                case['role'] not in ROLES or case['id'].strip() in expected):
+            raise ValueError('invalid or duplicate case')
+        expected[case['id'].strip()] = case['role']
+    actual = {row['id'].strip(): row['role'] for row in rows}
+    if expected != actual:
+        diff = sorted(k for k in expected.keys() | actual.keys() if expected.get(k) != actual.get(k))
+        raise ValueError('missing, extra or misclassified cases: ' + ', '.join(diff))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('matrix', type=Path)
+    parser.add_argument('--suite', type=Path, help='Require all named cases and roles')
     args = parser.parse_args()
     try:
         rows = json.loads(args.matrix.read_text(encoding='utf-8'), object_pairs_hook=unique_keys)
         result, code = compare(rows)
+        if args.suite:
+            cases = json.loads(args.suite.read_text(encoding='utf-8'), object_pairs_hook=unique_keys)
+            check_coverage(rows, cases)
     except (OSError, ValueError) as exc:
         parser.error(str(exc))
     print(json.dumps(result))

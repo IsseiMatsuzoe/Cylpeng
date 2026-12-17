@@ -14,6 +14,7 @@ Start with `/cylpeng` followed by your question. Cylpeng picks the relevant guid
 |---|---|
 | `/cylpeng` | "Does this table support our caption?" |
 | [`/cylpeng reframe`](cylpeng/reframe/README.md) | "Could filter bias explain this shift?" |
+| [`/cylpeng assess`](cylpeng/assess/README.md) | “Was this improvement already predictable? What can we write now?” |
 | [`/cylpeng catchup`](cylpeng/catchup/README.md) | "From these notes, what holds and what is open?" |
 | [`/cylpeng reflect`](cylpeng/reflect/README.md) | "How did we miss the unit error in this draft?" |
 

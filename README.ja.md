@@ -14,6 +14,7 @@ Cylpeng は理論物理の研究を支援するAIエージェント用のスキ�
 |---|---|
 | `/cylpeng` | 「この表をもとに図のキャプションを書いて」 |
 | [`/cylpeng reframe`](cylpeng/reframe/README.md) | 「この差、フィルターのかけ方で説明できない？」 |
+| [`/cylpeng assess`](cylpeng/assess/README.md) | 「これって予想どおりだから成果にならない？ 今の結果でどこまで書ける？」 |
 | [`/cylpeng catchup`](cylpeng/catchup/README.md) | 「このメモを読んで、前回決めたことと未解決の点を教えて」 |
 | [`/cylpeng reflect`](cylpeng/reflect/README.md) | 「単位の間違いをどの段階で見落としたんだろう？」 |
 

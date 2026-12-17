@@ -6,7 +6,7 @@ Use this guide for a paper, research note, figure or scientific review. For a on
 
 | Task | What to read and return |
 |---|---|
-| Assess a claim, a proposed comparison or a reviewer's objection | [Research questions](references/research-questions.md): identify the closest precedent, alternatives and evidence that could change the decision. |
+| Assess a claim, a proposed comparison or a reviewer's objection | [Assess](../assess/README.md) or [comparison design](../references/comparisons.md): identify the closest precedent, alternatives and evidence that could change the decision. |
 | Draft or revise prose | [First-reader review](references/llm-review.md) and [paired examples](references/examples.md): check referents, reasoning and qualifications separately. |
 | Review a section, a manuscript or a multistep derivation for logic | [Argument cards](references/argument-cards.md): trace the claims in reading order and render the annotated review. |
 | Explain equations or prepare figures and captions | [Equations and figures](references/equations-and-figures.md) and [physics papers](references/physics-prose.md): check transformations, comparisons, panel labels and final size. |
@@ -29,7 +29,7 @@ Identify the reader, the question, the evidence and the permitted edit. For revi
 
 For a study design, name the output to control, adjustable inputs, available information and operations, constraints and selection objective. Distinguish diagnostic measures from objectives. Ask which explanations a comparison can separate and what a null result would teach. Completion, convergence, feasibility and physical validity are different claims. Equal lower bounds do not imply equal achieved values.
 
-For a paper outline, connect observations, controls and assumptions to one central claim. Support novelty with the closest prior result and practical implications with the reader's operating conditions. If either is missing, keep the supported central claim. Separate what is needed to publish the current result from a further test that would extend it. Give stopping conditions even for a negative result. Timing a preprint and judging journal fit are distinct decisions. For mock reviews match the version and article type. When independent opinions are requested, record your assessment before seeing others; use only authorized channels, disclose prior exposure and check favorable advice as carefully as objections.
+For a paper outline, connect observations, controls and assumptions to one central claim. Use [Assess](../assess/README.md) for the scope of that claim and [publication review](../assess/references/publication.md) for journal-specific advice.
 
 ## Draft around the comparison
 

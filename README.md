@@ -2,9 +2,67 @@
 
 [日本語](README.ja.md)
 
-“Both designs met the threshold. Can I say we reduced errors without sacrificing throughput?”
+**Literature review, numerical calculations, and manuscript preparation**
 
-Cylpeng is an agent skill for theoretical physicists. Bring a hunch, an equation, a table, a draft, or some code. Cylpeng helps you check claims against papers and numerical results and identify what remains untested.
+Cylpeng is an agent skill for theoretical physicists. Use it to implement a model from a paper, check the calculation independently, or turn the results into a manuscript.
+
+[Installation](#install) · [Example dialogue](#example-dialogue) · [Sol 6.2 comparisons](examples/sol.md)
+
+## Choose a command
+
+Start with `/cylpeng`, supply the relevant material, and describe the task. For the Claude Code plugin, replace `/cylpeng` with `/cylpeng:cylpeng` in each example.
+
+### Literature, implementation, and verification
+
+| Starting point | Example request | What you get |
+|---|---|---|
+| A published equation might apply to your model | `/cylpeng` Compare Eq. (3) in this paper with my derivation. | Source passages and differences in assumptions and notation |
+| A model without code | `/cylpeng` Implement this Hamiltonian and check it on a small system. | Code you can trace back to the equations and a numerical check |
+| Two implementations might share a bug | `/cylpeng` Design a test that fails if the group weights are wrong. | Test inputs, the expected value, and the value the bug produces |
+| A narrower linewidth has several possible explanations | [`/cylpeng reframe`](cylpeng/reframe/README.md) Could the longer observation time explain it? | Competing explanations and a comparison that distinguishes them |
+| An improvement seems obvious | [`/cylpeng assess`](cylpeng/assess/README.md) Compare this theorem with our numerical result. | What the theorem guarantees, what the calculation adds, and what to check against prior work |
+
+Where supported and authorized, Cylpeng runs independent checks in parallel and summarizes which results change the conclusion.
+
+### Manuscript preparation
+
+| Starting point | Example request | What you get |
+|---|---|---|
+| Unsorted notes | `/cylpeng outline` Plan the Results section only. | One sentence per paragraph, no draft |
+| A revised outline and figures | `/cylpeng draft` Write the Results in this order. | Prose following your outline |
+| Figures and calculation settings, no outline | `/cylpeng write` Write the Results from these materials. | A draft after planning and revising the argument in one request |
+| A draft that may skip a step | `/cylpeng review` Where does Section 3 lose the reader? | Specific gaps and why they matter, without a rewrite |
+| A paper ready for language editing | `/cylpeng polish` Improve the English without changing the claims. | Edited prose preserving the numbers and claims |
+
+### Resuming and reviewing a project
+
+| Starting point | Example request | What you get |
+|---|---|---|
+| Returning after a break | [`/cylpeng catchup`](cylpeng/catchup/README.md) Summarize these meeting notes and run logs. | Documented decisions, completed work, and the next decision |
+| A recurring oversight | [`/cylpeng reflect`](cylpeng/reflect/README.md) How did we miss the unit mismatch in this exchange? | Where the check failed and how to catch it next time |
+
+## Outline the argument before drafting
+
+Decide what to emphasize before editing a full manuscript. `/cylpeng outline` gives one sentence per section for a paper, or one per paragraph for a section. For example, supply these [fictional results](tests/writing/paper.md#results) and ask:
+
+> `/cylpeng outline` How does pulse shaping affect fidelity? Plan two Results paragraphs and include the acceptance probabilities.
+
+**Example outline**
+
+1. Shaping B raises conditional fidelity over reference A on resonance and under detuning at fixed readout.
+2. Under detuning, B keeps acceptance above the 25% floor.
+
+To change the emphasis before drafting, include the change in your drafting request:
+
+> `/cylpeng draft` Show that the detuning penalty was the same for both pulses. Then report how close acceptance came to the threshold. Write both paragraphs in English.
+
+**Example draft**
+
+> With the readout fixed, switching from reference pulse A to shaped pulse B raised conditional fidelity from 0.96 to 0.98 on resonance and from 0.92 to 0.94 under detuning. Detuning thus reduced fidelity by 0.04 for both pulses.
+>
+> Under detuning, the acceptance probability fell from 31% for A to 26% for B, leaving just one percentage point above the 25% floor.
+
+`/cylpeng write` can plan, revise, and draft in one request.
 
 ## Same question, with and without Cylpeng
 
@@ -26,19 +84,10 @@ Both tests work. The second answer gives the expected value and the signature of
 
 One sample per condition on synthetic tasks. In the caption example, the unguided answer made the physics clearer.
 
-## Commands
+## Example dialogue
 
-Start with `/cylpeng` followed by your question. Cylpeng picks the relevant guide. If you installed the Claude Code plugin, replace `/cylpeng` with `/cylpeng:cylpeng` throughout.
-
-| Command | Sample prompt |
-|---|---|
-| `/cylpeng` | "Does this table support our caption?" |
-| [`/cylpeng reframe`](cylpeng/reframe/README.md) | "Could filter bias explain this shift?" |
-| [`/cylpeng assess`](cylpeng/assess/README.md) | “Was this improvement already predictable? What can we write now?” |
-| [`/cylpeng catchup`](cylpeng/catchup/README.md) | "From these notes, what holds and what is open?" |
-| [`/cylpeng reflect`](cylpeng/reflect/README.md) | "How did we miss the unit error in this draft?" |
-
-## Example dialogue (fictional)
+<details>
+<summary>Example dialogue (fictional)</summary>
 
 Throughput threshold: `0.60`.
 
@@ -61,7 +110,7 @@ Later, supplying your draft and saved note:
 >
 > **Cylpeng:** The draft reports that B had both a lower error rate and lower throughput. Before explaining the difference in error rates, we still need to compare inputs and exclusions.
 
-Where supported and authorized, Cylpeng runs independent checks in parallel and summarizes which results change the conclusion. You decide what to claim.
+</details>
 
 ## Install
 
@@ -130,5 +179,9 @@ Terminology tests run when PyYAML is installed. The [conversation scenarios](tes
 To [report a problem or suggest a feature](https://github.com/IsseiMatsuzoe/Cylpeng/issues), include the revision, a small synthetic example, what you expected, and what happened. Keep private drafts and chat logs out of public issues.
 
 </details>
+
+## Acknowledgments
+
+Thanks to the authors of imozuru and the researchers and developers who shared their writing and verification practices. [Selected references and credits](ACKNOWLEDGMENTS.md) explain what we adapted, which guides informed the design, and which physics papers we read for structure.
 
 [MIT](LICENSE) · 0.7.0-dev

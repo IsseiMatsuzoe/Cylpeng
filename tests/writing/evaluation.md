@@ -1,5 +1,7 @@
 # Comparing Quality Without Scoring Every Draft
 
+For staged work, test `outline` alone, revision with a tempting but infeasible choice, then `draft` from the repaired plan and original evidence. Check the handoff, not just the final prose. Compare with direct `write`. Vary a missing measurement in notes and in a proposed outline independently. Count a mention separately from ending on it. Reverse the reader’s question: if that measurement is requested, preserve the gap. Distinguish unreported from unmeasured. Check for repeated findings that serve a new purpose, and inspect whether the plan is short enough to edit.
+
 For manuscript work, repeat the [physics paper comparisons](paper.md). Check the question answered by each paragraph and whether the last sentence earns its place. For a new transfer test use a different problem and reverse which interpretation the author explicitly asks about.
 
 Check triggering and output separately. For prompts that do not mention the skill name, record whether the common principles were consulted for research-comparison advice, and whether the detailed guide was also consulted for figure captions. Travel-photo captions are out of scope. If asked only for the filename of a research figure, do not add explanations even if the skill was loaded. Do not count trials where loading was explicitly requested as spontaneous triggering.

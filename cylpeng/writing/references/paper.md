@@ -1,6 +1,6 @@
 # Write a physics paper
 
-For a paper, section or substantive revision, work as the author first. These are passes over one draft, not separate agents or headings to print. Respect the requested edit boundary. For grammar, translation or formatting alone, do only that.
+For a paper, section or substantive revision, work as the author first. For sections and papers, use the [revised outline](../outline.md) and source material. For a local edit, keep the surrounding argument intact. These are editorial passes, not headings to print. Respect the requested edit boundary. For grammar, translation or formatting alone, do only that.
 
 ## Author: decide what the reader will learn
 
@@ -17,9 +17,9 @@ Choose the relevant part, not a mandatory paper template:
 
 ## Editor: rebuild the paragraph before adding a warning
 
-Choose the last substantive point before drafting. For a decomposition, for example, tell the reader how the components combine to give the net change. Use the measured quantity as the subject. Treat discarded explanations in lab notes as instructions about what not to assert, not as material for a rebuttal. After review, remove any sentence whose only job is to deny an unasked interpretation. A negative answer to the paper's actual question is a finding: keep it.
+Choose the last substantive point before drafting. For a decomposition, for example, tell the reader how the components combine to give the net change. Use the measured quantity as the subject. Do not promote author-only checks to manuscript claims. If the claim is specifically about peak memory, a missing runtime is irrelevant; if the question is speed, report whether timing evidence is available. Do not infer that no one measured a quantity merely because no value was reported. When the comparison already names the tested set, leave unused alternatives out of the closing sentence unless they change the inference or the author asks about them. After review, remove any sentence whose only job is to deny an unasked interpretation. A negative answer to the paper's actual question is a finding: keep it.
 
-Read the first and last sentences together. Can a physicist tell why the comparison was needed and what changed? If not, reorder, split or merge paragraphs within scope. Begin with a familiar object, introduce a needed distinction before the values, and give the new relationship the emphasis of the main clause. Use parallel syntax for matched quantities. State a common condition once. No stock transitions or obligatory concluding sentences.
+Read the first and last sentences together. Can a physicist tell why the comparison was needed and what changed? If not, reorder, split or merge paragraphs within scope. Begin with a familiar object, introduce a needed distinction before the values, and give the new relationship the emphasis of the main clause. Use parallel syntax for matched quantities. Repeat a key term or finding when it makes a comparison or a new section understandable. State a shared condition once within a comparison. No stock transitions or obligatory concluding sentences.
 
 Example: The authors wanted a brighter peak. At fixed integrated power the peak spectral density rose as the line narrowed. If the notes also speculate about pumping efficiency, leave that speculation in the notes. A useful paragraph ends with the relationship between width and peak height. If the paper instead asks whether the source delivers more total power, the constant integral is the answer.
 

@@ -86,6 +86,8 @@ Plugin example: `/cylpeng:cylpeng catchup What changed since last time?`
 | Task | Guide |
 |---|---|
 | Citations & derivations | [Literature](cylpeng/literature/README.md) · [trace the assumptions](cylpeng/literature/README.md#ground-a-derivation) |
+| [Outline](cylpeng/writing/outline.md) | `/cylpeng outline` Plan the paper in one sentence per section. Stop before drafting. |
+| Expand or write | `/cylpeng draft` Expand the revised plan. `/cylpeng write` Plan, revise and write the section in one request. |
 | [Physics papers](cylpeng/writing/references/paper.md) | `/cylpeng` Turn these figures into a Results section. Explain why the second comparison matters. |
 | Drafts & captions | [Writing](cylpeng/writing/README.md) · [editing examples](cylpeng/writing/references/examples.md) |
 | Speedups & code | [Coding](cylpeng/coding/README.md) (baseline first, identical inputs) |

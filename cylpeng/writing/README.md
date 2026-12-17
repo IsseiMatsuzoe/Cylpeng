@@ -7,12 +7,13 @@ Use this guide for a paper, research note, figure or scientific review. For a on
 | Task | What to read and return |
 |---|---|
 | Assess a claim, a proposed comparison or a reviewer's objection | [Assess](../assess/README.md) or [comparison design](../references/comparisons.md): identify the closest precedent, alternatives and evidence that could change the decision. |
-| Draft or restructure a physics manuscript | Start with [writing a physics paper](references/paper.md). Plan around the finding, edit whole paragraphs, check evidence, then return to the author’s voice. |
-| Critique prose | [First-reader review](references/llm-review.md) and [paired examples](references/examples.md). Give findings, not an unsolicited rewrite. |
+| `outline`: plan or revise a paper or section | [Sentence outline](outline.md). Return only the corrected plan, not prose. |
+| `draft` from a plan or `write` through to prose | [Plan and repair](outline.md), then [draft a physics paper](references/paper.md). For a local passage use the paper guide directly. |
+| `review`: critique prose | [First-reader review](references/llm-review.md) and [paired examples](references/examples.md). Give findings, not an unsolicited rewrite. |
 | Review a section, a manuscript or a multistep derivation for logic | [Argument cards](references/argument-cards.md): trace the claims in reading order and render the annotated review. |
 | Explain equations or prepare figures and captions | [Equations and figures](references/equations-and-figures.md) and [physics papers](references/physics-prose.md): check transformations, comparisons, panel labels and final size. |
 | Check names, symbols or definitions across a draft | [Paper dictionary](templates/paper-dictionary.md): distinguish spelling variants from different quantities. |
-| Polish English | [English prose](references/english-polish.md): refine rhythm and emphasis after checking meaning. |
+| `polish`: polish English | [English prose](references/english-polish.md): refine rhythm and emphasis after checking meaning. |
 
 ## Match the document to its reader
 

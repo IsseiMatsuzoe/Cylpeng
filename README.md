@@ -2,93 +2,109 @@
 
 [日本語](README.ja.md)
 
-Cylpeng helps theoretical physicists use AI agents to check citations, implement and test numerical models, and write papers. When you resume a project, it helps you trace a claim in the draft back to the equation, code and saved result that support it.
+“Both designs met the threshold. Can I say we reduced errors without sacrificing throughput?”
 
-## From a table to a claim
+Cylpeng is an agent skill for theoretical physicists. Bring a hunch, an equation, a table, a draft, or some code. Cylpeng helps you check claims against papers and numerical results and identify what remains untested.
 
-Suppose two designs must achieve a throughput of at least 0.60. You want to write that B reduces the error **without sacrificing throughput**.
+## Commands
+
+Start with `/cylpeng` followed by your question. Cylpeng picks the relevant guide. If you installed the Claude Code plugin, replace `/cylpeng` with `/cylpeng:cylpeng` throughout.
+
+| Command | Sample prompt |
+|---|---|
+| `/cylpeng` | "Does this table support our caption?" |
+| [`/cylpeng reframe`](cylpeng/reframe/README.md) | "Could filter bias explain this shift?" |
+| [`/cylpeng catchup`](cylpeng/catchup/README.md) | "From these notes, what holds and what is open?" |
+| [`/cylpeng reflect`](cylpeng/reflect/README.md) | "How did we miss the unit error in this draft?" |
+
+## Example dialogue (fictional)
+
+Throughput threshold: `0.60`.
 
 | Design | Throughput | Error |
 |---|---:|---:|
 | A | 0.74 | 5% |
 | B | 0.61 | 2% |
 
-Give the agent the table and the threshold. Ask which part of the sentence the numbers support. Both designs meet the threshold, but B has lower throughput. A caption that keeps the trade-off visible would read:
+> **You:** `/cylpeng reframe` Can I say B lowers error without sacrificing throughput, or is it just dropping hard events?
+>
+> **Cylpeng:** Both designs met the threshold, but B’s throughput was lower than A’s (0.61 vs. 0.74). The table doesn’t explain why B had fewer errors per event. Check whether the designs received the same inputs and which events each discarded.
 
-> Both designs met the throughput threshold of 0.60. B had a lower error rate than A (2% vs. 5%) and lower throughput (0.61 vs. 0.74).
+You leave a note to check the inputs and exclusions later. For now, you write:
 
-## Where to start
+> Both designs met the 0.60 throughput threshold, with B achieving a lower error rate than A (2% vs. 5%) at lower throughput (0.61 vs. 0.74).
 
-| Ask | What to look for in the answer |
+Later, supplying your draft and saved note:
+
+> **You:** `/cylpeng catchup` What did we write last time, and what do we still need to check?
+>
+> **Cylpeng:** The draft reports that B had both a lower error rate and lower throughput. Before explaining the difference in error rates, we still need to compare inputs and exclusions.
+
+Where supported and authorized, Cylpeng runs independent checks in parallel and summarizes which results change the conclusion. You decide what to claim.
+
+## Install
+
+[Download the ZIP](https://github.com/IsseiMatsuzoe/Cylpeng/archive/refs/heads/main.zip) or run `git clone https://github.com/IsseiMatsuzoe/Cylpeng.git`. Check local edits before overwriting; without skill support, supply [SKILL.md](cylpeng/SKILL.md) and the needed guide.
+
+Choose **one**:
+
+- **Hermes:** Copy [`cylpeng/`](cylpeng/) to `skills/cylpeng/` in your active Hermes profile and run `/cylpeng` ([Japanese examples](cylpeng/references/ja.md) cover wording pitfalls).
+- **Claude Code direct:** Copy [`cylpeng/`](cylpeng/) to `.claude/skills/cylpeng/` (project) or `~/.claude/skills/cylpeng/` (global), check `/skills`, run `/cylpeng`.
+- **Claude Code plugin (no copy):** From the repository root, install, start a new session, and run `/cylpeng:cylpeng`:
+  ```sh
+  claude plugin marketplace add ./
+  claude plugin install cylpeng@cylpeng-research
+  ```
+
+Plugin example: `/cylpeng:cylpeng catchup What changed since last time?`
+
+[Claude Code skills](https://code.claude.com/docs/en/skills) · [Plugins](https://code.claude.com/docs/en/plugins)
+
+## Guides and templates
+
+| Task | Guide |
 |---|---|
-| Can I cite the original paper after a correction? | [Literature](cylpeng/literature/README.md): the exact version, supporting passage and conditions. |
-| Can you write a caption from this figure? | [Writing](cylpeng/writing/README.md): what was compared and observed, without an untested explanation. |
-| Can we speed up this calculation? | [Coding](cylpeng/coding/README.md): a readable baseline and a comparison on identical inputs. |
-| Would the test catch a wrong sign? | [Verification](cylpeng/verification/README.md): an input and observable with contrasting predictions. |
-| We have a puzzle but no thesis yet. | [Explore possible questions](cylpeng/context/README.md#research-focus) without treating an idea as a decision. |
-| What could still be wrong if all tests passed? | [Test the checks](cylpeng/verification/README.md#test-the-checks) and [trace the assumptions](cylpeng/literature/README.md#ground-a-derivation). |
-| Which check should we run next? | [Research focus](cylpeng/context/README.md#research-focus): compare the proposal with the last agreed question. Use your existing notes or this [short record](cylpeng/templates/RESEARCH.md). |
-| Where did we leave off last month? | [Context](cylpeng/context/README.md): decisions, proposals and which results still apply. |
-| Maybe the filter just rejects more events. | [`/cylpeng reframe`](cylpeng/reframe/README.md) |
-| What changed since our last discussion? | [`/cylpeng catchup`](cylpeng/catchup/README.md) |
-| What should we change after this session? | [Reflect](cylpeng/reflect/README.md): distinguish a one-off preference from a repeatable error. |
+| Citations & derivations | [Literature](cylpeng/literature/README.md) · [trace the assumptions](cylpeng/literature/README.md#ground-a-derivation) |
+| Drafts & captions | [Writing](cylpeng/writing/README.md) · [editing examples](cylpeng/writing/references/examples.md) |
+| Speedups & code | [Coding](cylpeng/coding/README.md) (baseline first, identical inputs) |
+| Numerical checks | [Verification](cylpeng/verification/README.md) · [what norm conservation misses](cylpeng/verification/README.md#what-norm-conservation-misses) · [test the checks](cylpeng/verification/README.md#test-the-checks) |
+| Scope & open questions | [Context](cylpeng/context/README.md) · [research focus](cylpeng/context/README.md#research-focus) |
 
-## Install and use
+Templates: [literature](cylpeng/templates/literature.md) · [verification](cylpeng/templates/verification.md) · [handoff](cylpeng/templates/handoff.md) · [RESEARCH.md](cylpeng/templates/RESEARCH.md)
 
-[Download the ZIP](https://github.com/IsseiMatsuzoe/Cylpeng/archive/refs/heads/main.zip) or run `git clone https://github.com/IsseiMatsuzoe/Cylpeng.git`. Copy the inner [`cylpeng/`](cylpeng/) directory into your agent's skills directory. Check local changes before replacing an existing installation. Install `cylpeng` once. The agent selects the guides it needs for your request. If your agent does not support skills, provide [SKILL.md](cylpeng/SKILL.md) and the relevant guide in the conversation.
+<details>
+<summary>Optional tools, maintainers, and tests</summary>
 
-In Hermes, paste the table above with `/cylpeng Can I say that B reduces error without sacrificing throughput? Draft a caption.` Ask in your preferred language or specify the language of the draft. [Japanese examples](cylpeng/references/ja.md) cover wording that can change the meaning of a request.
+### Writing and literature tools
 
-### Claude Code
+- **Writing scripts:** Four [local tools](cylpeng/writing/README.md#local-tools) trace references between sentences, compare protected TeX strings, map arguments, and list terminology variants. They run with Python 3.10 or later; only the terminology tool needs PyYAML, and you can review the [paper dictionary](cylpeng/writing/templates/paper-dictionary.md) by hand instead.
+- **Literature search:** The [bundled literature tools](cylpeng/literature/README.md#search-and-save-evidence) search Crossref, OpenAlex, arXiv, and Semantic Scholar, follow citations, save permitted PDF or HTML sources, and export BibTeX and RIS drafts. The agent still needs to read the relevant passage. Search terms and identifiers go to the selected services, so **use public inputs only**. PDF text extraction requires `pdftotext` or `pdfminer.six`.
+  - Adapted from [MaryCache/imozuru](https://github.com/MaryCache/imozuru), Copyright (c) 2026 MaryCache, [MIT](cylpeng/literature/vendor/imozuru/LICENSE). No separate installation is needed. See [source revision and changes](cylpeng/literature/vendor/imozuru/UPSTREAM.md).
+- **Offline evidence checker:** From the repository root, with Python 3.10+ and the standard library:
+  ```sh
+  python3 cylpeng/scripts/lit.py --help
+  python3 cylpeng/scripts/lit.py check evidence.json
+  ```
+  Supply your own [evidence record](cylpeng/literature/README.md#logging-and-lightweight-checks). The offline `check` compares hashes and excerpts, not DOI identity or scientific support. The separate `public-doi` command sends a DOI to Crossref; use only identifiers cleared for public lookup.
 
-To use `/cylpeng` in one project, copy the inner `cylpeng/` folder to `.claude/skills/cylpeng/` in that project. For all projects use `~/.claude/skills/cylpeng/` instead. Check `/skills` and try `/cylpeng reframe Could the narrower line just reflect a longer observation?`.
+### Session review and maintainer guides
 
-Alternatively, install the plugin from the root of this checkout (no copy needed):
-
-```sh
-claude plugin marketplace add ./
-claude plugin install cylpeng@cylpeng-research
-```
-
-Start a new session and use `/cylpeng:cylpeng catchup What changed since our last comparison?`. `reframe`, `catchup` and `reflect` are arguments to one skill. Choose one installation method. No Hermes setup is required. [Claude Code skills](https://code.claude.com/docs/en/skills) · [Plugins](https://code.claude.com/docs/en/plugins)
-
-## Writing a paper
-
-The [writing guide](cylpeng/writing/README.md) includes the scientific-writing workflow. Ask the agent to read a paragraph with its neighbors, identify which measurement “this improvement” refers to, or check whether the appendix proves a claim announced in the introduction. The [editing examples](cylpeng/writing/references/examples.md) show when to cut a redundant qualification and when removing one would change the result.
-
-Four [local tools](cylpeng/writing/README.md#local-tools) trace references between sentences, compare protected TeX strings, map arguments and list terminology variants. Run them with Python 3.10 or later. Only the terminology tool needs PyYAML. You can review the [paper dictionary](cylpeng/writing/templates/paper-dictionary.md) by hand instead.
-
-For project records, use the [literature](cylpeng/templates/literature.md), [verification](cylpeng/templates/verification.md) or [handoff](cylpeng/templates/handoff.md) template.
-
-## Find and check papers
-
-Ask “Which papers cite this result, and did they keep the same assumptions?” The [bundled literature tools](cylpeng/literature/README.md#search-and-save-evidence) search Crossref, OpenAlex, arXiv and Semantic Scholar, follow citations, save permitted PDF or HTML sources, and export BibTeX and RIS drafts. The agent still needs to read the relevant passage. Search terms and identifiers go to the selected services. Use public inputs only. PDF text extraction needs `pdftotext` or `pdfminer.six`.
-
-Adapted from [MaryCache/imozuru](https://github.com/MaryCache/imozuru), Copyright (c) 2026 MaryCache, [MIT](cylpeng/literature/vendor/imozuru/LICENSE). No separate installation is needed. See [source revision and changes](cylpeng/literature/vendor/imozuru/UPSTREAM.md).
-
-## Optional evidence checker
-
-From the repository root, with Python 3.10+ and the standard library:
-
-```sh
-python3 cylpeng/scripts/lit.py --help
-python3 cylpeng/scripts/lit.py check evidence.json
-```
-
-Supply your own [evidence record](cylpeng/literature/README.md#logging-and-lightweight-checks). The offline check compares hashes and excerpts, not DOI identity or scientific support. The separate `public-doi` command sends a DOI to Crossref; use only identifiers cleared for public lookup.
-
-## Review a session
-
-Try `/cylpeng reflect` after a research task. For example, ask why a unit error reached the draft when the project already had a unit check. The review distinguishes a check that never ran from one that ran and missed the error. Ask for a fictional issue draft if needed. Nothing is posted or saved by Reflect.
+Run `/cylpeng reflect` after a research task—for example, to determine whether a unit check never ran or ran and missed an error that reached the draft, and ask for a synthetic issue draft if needed. Nothing is posted or saved automatically by Reflect.
 
 For maintainers: [diagnose and repair](development/improve.md), then [compare the change](development/evaluate.md). These guides credit **Poteto’s pstack** and **Matt Pocock’s skills** at the steps they informed. They are not additional commands.
 
-## Tests
+### Tests and issue reports
 
-Run `python3 -B -m unittest discover -s tests -v` from the repository root. The [conversation scenarios](tests/scenarios.md) are separate from these offline checks.
+Run the automated checks from the repository root:
 
-The terminology tests run when PyYAML is installed. To [report a problem or suggest a feature](https://github.com/IsseiMatsuzoe/Cylpeng/issues), include the revision, a small synthetic example, what you expected and what happened. Keep private drafts and chat logs out of public issues.
+```sh
+python3 -B -m unittest discover -s tests -v
+```
 
-## License
+Terminology tests run when PyYAML is installed. The [conversation scenarios](tests/scenarios.md) are separate from these offline checks.
+
+To [report a problem or suggest a feature](https://github.com/IsseiMatsuzoe/Cylpeng/issues), include the revision, a small synthetic example, what you expected, and what happened. Keep private drafts and chat logs out of public issues.
+
+</details>
 
 [MIT](LICENSE) · 0.7.0-dev

@@ -52,7 +52,7 @@ From a claim in the main text, can you point to the supporting equation term or 
 
 ## Whether to Keep Caveats
 
-In generated text, read only the final sentence of each paragraph and figure caption in sequence. Look for negative sentences that add no new information, a "however" in every paragraph, and stacked expressions of the same uncertainty. Temporarily remove the sentence and check "which preceding word could cause what misreading." Do not cut based on word class or model name alone.
+In generated text, read only the final sentence of each paragraph and figure caption in sequence. Look for negative sentences that add no new information, a "however" in every paragraph, and stacked expressions of the same uncertainty. Temporarily remove the sentence and check "which preceding word could cause what misreading." If the text itself invites an incorrect inference, repair the paragraph before adding a note. Do not invent objections to otherwise clear prose.
 
 - Example to cut: "Under the three conditions tested, B ran faster than A. However, this does not guarantee a speedup under all conditions." -> The first sentence already states the scope. Do not rewrite the second sentence into another weak hedge.
 - Example to keep: "At low temperature B was faster, whereas at high temperature A was faster." Removing the second half changes which method to choose. Also keep the modal in "The change may arise from strain" if the cause has not been identified.

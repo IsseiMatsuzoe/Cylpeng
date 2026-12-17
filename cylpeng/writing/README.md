@@ -7,7 +7,8 @@ Use this guide for a paper, research note, figure or scientific review. For a on
 | Task | What to read and return |
 |---|---|
 | Assess a claim, a proposed comparison or a reviewer's objection | [Assess](../assess/README.md) or [comparison design](../references/comparisons.md): identify the closest precedent, alternatives and evidence that could change the decision. |
-| Draft or revise prose | [First-reader review](references/llm-review.md) and [paired examples](references/examples.md): check referents, reasoning and qualifications separately. |
+| Draft or restructure a physics manuscript | Start with [writing a physics paper](references/paper.md). Plan around the finding, edit whole paragraphs, check evidence, then return to the author’s voice. |
+| Critique prose | [First-reader review](references/llm-review.md) and [paired examples](references/examples.md). Give findings, not an unsolicited rewrite. |
 | Review a section, a manuscript or a multistep derivation for logic | [Argument cards](references/argument-cards.md): trace the claims in reading order and render the annotated review. |
 | Explain equations or prepare figures and captions | [Equations and figures](references/equations-and-figures.md) and [physics papers](references/physics-prose.md): check transformations, comparisons, panel labels and final size. |
 | Check names, symbols or definitions across a draft | [Paper dictionary](templates/paper-dictionary.md): distinguish spelling variants from different quantities. |
@@ -43,7 +44,7 @@ For a short overview, give the physical question, the system and metric, what wa
 
 1. **What do the words refer to?** Check short names, implied objects and pronouns against the nearest explicit definition and competing meanings. Use the shortest specific name the evidence supports. Leave clear text alone.
 2. **What can a first-time reader infer?** Read forward without borrowing facts from later paragraphs. Locate each supporting equation, panel or primary citation. Track unresolved promises. For a full logic review use the [card template](templates/argument-cards.json) and the card tool, not for a spelling check.
-3. **Which qualifications change the answer?** Remove each closing disclaimer provisionally. Restore it only if a specific misreading would result. Preserve uncertainty about causes, negative results and exceptions. Do not copy editorial notes into the draft.
+3. **Which qualifications change the answer?** Remove each closing disclaimer provisionally. First correct the wording or order that creates the problem. Keep a qualification when it changes the scientific meaning. Preserve uncertainty about causes, negative results and exceptions. Do not copy editorial notes into the draft.
 4. **What changed?** Reconcile numbers, units, formulas, definitions, indices, order, denominators, attribution, citations and strength against the sources. Recheck affected passages only when evidence changes. Check for one name used in two ways and two names for one thing, including labels, abstract and appendices when in scope.
 5. **Does it read smoothly?** Only when English editing is requested, polish sentences that force rereading. Reverse edits that change meaning. Reread the revised passage with its neighbors.
 
@@ -57,7 +58,7 @@ Suppose you want to write, "B is optimal, and interference improved the success 
 - **Discussion**: When asked about the mechanism, put hypotheses and observations in separate sentences. Do not identify a cause without a [control](../verification/README.md#indicators-and-controls-for-distinguishing-physical-mechanisms) whose predictions diverge between competing explanations.
 - **Manuscript check**: If the table contains only a subset of candidates, narrow it to "among the candidates shown in the table." If the comparison conditions cannot be read from the material, do not write that the conditions were the same.
 
-Explain which claims you qualified and why. If only an English draft was requested, do not mix explanations into the body text.
+Explain edits only if requested. Keep review comments out of clean prose.
 
 ## Local tools
 

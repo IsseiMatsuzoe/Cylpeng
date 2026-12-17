@@ -1,5 +1,7 @@
 # Comparing Quality Without Scoring Every Draft
 
+For manuscript work, repeat the [physics paper comparisons](paper.md). Check the question answered by each paragraph and whether the last sentence earns its place. For a new transfer test use a different problem and reverse which interpretation the author explicitly asks about.
+
 Check triggering and output separately. For prompts that do not mention the skill name, record whether the common principles were consulted for research-comparison advice, and whether the detailed guide was also consulted for figure captions. Travel-photo captions are out of scope. If asked only for the filename of a research figure, do not add explanations even if the skill was loaded. Do not count trials where loading was explicitly requested as spontaneous triggering.
 
 Use the same model in independent contexts with identical inputs, edit permissions, and evidence. A = previous version, B = same guidance provided all at once, C = procedures and dictionary, D = C + verification tools. Keep the prompt and scientific information identical across all conditions, and do not give expected answers to the executor. Record inputs, actual outputs, whether verification was run or not, and pass/fail reasons separately. Do not distribute unpublished inputs.

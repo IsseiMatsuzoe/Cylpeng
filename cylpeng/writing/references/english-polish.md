@@ -1,6 +1,6 @@
 # Polishing English prose
 
-Final optional polish. Not a rule or an acceptance criterion. Do not use for grammar-only requests. Before editing, read the original once and state where a reader stalls—losing the topic, searching for matched comparisons, or failing to see what is new. If you cannot state where, do not change it. If evidence or definitions are missing, do not solve them stylistically; return to the [first-read check](llm-review.md).
+Use [paper structure](paper.md) while drafting. These extra sentence-level refinements are optional. Do not use for grammar-only requests. Before editing, read the original once and state where a reader stalls—losing the topic, searching for matched comparisons, or failing to see what is new. If you cannot state where, do not change it. If evidence or definitions are missing, do not solve them stylistically; return to the [first-read check](llm-review.md).
 
 ## Paragraphs to Adjacent Sentences to Single Sentences
 

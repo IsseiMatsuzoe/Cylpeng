@@ -86,6 +86,7 @@ Plugin example: `/cylpeng:cylpeng catchup What changed since last time?`
 | Task | Guide |
 |---|---|
 | Citations & derivations | [Literature](cylpeng/literature/README.md) · [trace the assumptions](cylpeng/literature/README.md#ground-a-derivation) |
+| [Physics papers](cylpeng/writing/references/paper.md) | `/cylpeng` Turn these figures into a Results section. Explain why the second comparison matters. |
 | Drafts & captions | [Writing](cylpeng/writing/README.md) · [editing examples](cylpeng/writing/references/examples.md) |
 | Speedups & code | [Coding](cylpeng/coding/README.md) (baseline first, identical inputs) |
 | Numerical checks | [Verification](cylpeng/verification/README.md) · [what norm conservation misses](cylpeng/verification/README.md#what-norm-conservation-misses) · [test the checks](cylpeng/verification/README.md#test-the-checks) |

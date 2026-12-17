@@ -86,6 +86,7 @@ Claude Code の仕様： [スキル](https://code.claude.com/docs/en/skills) · 
 | 相談内容 | 参照先 |
 |---|---|
 | 引用・式の由来 | [文献調査](cylpeng/literature/README.md) · [理論の前提](cylpeng/literature/README.md#ground-a-derivation) |
+| [物理論文の執筆](cylpeng/writing/references/paper.md) | `/cylpeng` この図から英語のResultsを書いて。なぜ次の比較が必要になるかも伝わるように。 |
 | 執筆・図注 | [科学論文の執筆](cylpeng/writing/README.md) · [推敲例](cylpeng/writing/references/examples.md) |
 | コード・高速化 | [研究コードの実装](cylpeng/coding/README.md)（基準実装と同一入力比較） |
 | 数値・物理検証 | [妥当性検証](cylpeng/verification/README.md) · [ノルム保存で見逃す誤り](cylpeng/verification/README.md#what-norm-conservation-misses) · [検証の有効性](cylpeng/verification/README.md#test-the-checks) |
